@@ -201,7 +201,14 @@
             width: 34%;
         }
 
-        /* Expanding Panel positioned in sticky-viewport */
+        .col-top-panel {
+            width: 34%;
+            height: 100%;
+            display: flex;
+            will-change: width;
+        }
+
+        /* Expanding Panel */
         .expanding-panel-inner {
             position: absolute;
             top: 3.5rem;
@@ -220,6 +227,18 @@
             overflow: hidden;
             will-change: top, left, right, bottom, width, height, background-color, border-color, border-radius;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Section Push specific in-flow panel positioning */
+        .section-push .expanding-panel-inner {
+            position: relative;
+            top: auto;
+            right: auto;
+            left: auto;
+            bottom: auto;
+            width: 100%;
+            height: 100%;
+            will-change: padding, background-color, border-color, border-radius;
         }
 
         .panel-content {
@@ -417,20 +436,35 @@
             <h2 class="pixel-text">LAWRENCE</h2>
         </div>
 
-        <!-- Section 1: Mistral-style Sticky Scroll -->
-        <section class="mistral-section">
+        <!-- Section 1: Mistral-style Push & Squish Sticky Scroll -->
+        <section class="mistral-section section-push" id="section-architecture">
             <div class="sticky-viewport">
-                <!-- Top Row -->
+                <!-- Top Row (expands height, pushes bottom row down) -->
                 <div class="section-top-row">
                     <div class="col-main-title">
                         <span class="section-tag">// ARCHITECTURE 01</span>
                         <h2>Frontier Dev.</h2>
                         <h2>In your hands.</h2>
                     </div>
-                    <div class="col-top-anchor"></div>
+                    <!-- Right Panel Column (expands width, pushes left column) -->
+                    <div class="col-top-panel">
+                        <div class="expanding-panel-inner">
+                            <div class="panel-content">
+                                <span class="panel-kicker">FULL-STACK MATRIX</span>
+                                <p>Building full-stack web applications to solve complex problems with stark efficiency.</p>
+                                <div class="stack-list">
+                                    <span>React</span>
+                                    <span>Next.js</span>
+                                    <span>Node</span>
+                                    <span>TypeScript</span>
+                                    <span>Tailwind</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Bottom Row -->
+                <!-- Bottom Row (squishes vertically and collapses) -->
                 <div class="section-bottom-row">
                     <div class="col-bottom-media">
                         <div class="color-matrix">
@@ -446,21 +480,6 @@
                         <span class="extra-header">STACK OVERVIEW</span>
                         <div class="extra-text">Next-gen fullstack engineering</div>
                         <div class="extra-arrow">↘</div>
-                    </div>
-                </div>
-
-                <!-- Expanding Right Panel -->
-                <div class="expanding-panel-inner">
-                    <div class="panel-content">
-                        <span class="panel-kicker">FULL-STACK MATRIX</span>
-                        <p>Building full-stack web applications to solve complex problems with stark efficiency.</p>
-                        <div class="stack-list">
-                            <span>React</span>
-                            <span>Next.js</span>
-                            <span>Node</span>
-                            <span>TypeScript</span>
-                            <span>Tailwind</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -518,8 +537,8 @@
             </div>
         </section>
 
-        <!-- Section 3: Mistral-style Sticky Scroll -->
-        <section class="mistral-section">
+        <!-- Section 3: Mistral-style Push & Squish Sticky Scroll -->
+        <section class="mistral-section section-push" id="section-cloud">
             <div class="sticky-viewport">
                 <!-- Top Row -->
                 <div class="section-top-row">
@@ -528,7 +547,22 @@
                         <h2>Code built</h2>
                         <h2>to scale.</h2>
                     </div>
-                    <div class="col-top-anchor"></div>
+                    <!-- Right Panel Column -->
+                    <div class="col-top-panel">
+                        <div class="expanding-panel-inner">
+                            <div class="panel-content">
+                                <span class="panel-kicker">DISTRIBUTED ARCHITECTURE</span>
+                                <p>Developing microservices and distributed computing pipelines with modern cloud tooling and DevOps workflows.</p>
+                                <div class="stack-list">
+                                    <span>TypeScript</span>
+                                    <span>Go</span>
+                                    <span>Docker</span>
+                                    <span>Kubernetes</span>
+                                    <span>CI/CD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Bottom Row -->
@@ -547,21 +581,6 @@
                         <span class="extra-header">PIPELINE & SCALE</span>
                         <div class="extra-text">Containerization & CI/CD</div>
                         <div class="extra-arrow">↘</div>
-                    </div>
-                </div>
-
-                <!-- Expanding Right Panel -->
-                <div class="expanding-panel-inner">
-                    <div class="panel-content">
-                        <span class="panel-kicker">DISTRIBUTED ARCHITECTURE</span>
-                        <p>Developing microservices and distributed computing pipelines with modern cloud tooling and DevOps workflows.</p>
-                        <div class="stack-list">
-                            <span>TypeScript</span>
-                            <span>Go</span>
-                            <span>Docker</span>
-                            <span>Kubernetes</span>
-                            <span>CI/CD</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -718,15 +737,20 @@
         // --- GSAP ScrollTrigger Mistral-style Animation ---
         gsap.registerPlugin(ScrollTrigger);
 
-        // 1. Regular full-expanding mistral sections (Section 1 and Section 3)
-        document.querySelectorAll('.mistral-section:not(.section-split)').forEach((section) => {
-            const title = section.querySelector('.col-main-title');
+        // 1. Push & Squish mistral sections (Section 1: Architecture 01, Section 3: Cloud 03)
+        document.querySelectorAll('.mistral-section.section-push').forEach((section) => {
+            const viewport = section.querySelector('.sticky-viewport');
+            const topRow = section.querySelector('.section-top-row');
             const bottomRow = section.querySelector('.section-bottom-row');
-            const panel = section.querySelector('.expanding-panel-inner');
+            const mainTitle = section.querySelector('.col-main-title');
+            const topPanel = section.querySelector('.col-top-panel');
+            const bottomMedia = section.querySelector('.col-bottom-media');
+            const bottomExtra = section.querySelector('.col-bottom-extra');
+            const panelInner = section.querySelector('.expanding-panel-inner');
             const content = section.querySelector('.panel-content');
             const badges = section.querySelectorAll('.stack-list span');
 
-            const tl = gsap.timeline({
+            const tlPush = gsap.timeline({
                 scrollTrigger: {
                     trigger: section,
                     start: 'top top',
@@ -736,30 +760,55 @@
                 }
             });
 
-            // Left title collapses up and fades out
-            tl.to(title, {
-                y: -80,
-                opacity: 0,
-                ease: 'power1.inOut',
-                duration: 0.8
-            }, 0);
-
-            // Bottom media & extra card slide down and fade out
-            tl.to(bottomRow, {
-                y: 100,
-                opacity: 0,
-                ease: 'power1.inOut',
-                duration: 0.8
-            }, 0);
-
-            // Right panel smoothly expands to fill the entire sticky viewport
-            tl.to(panel, {
-                top: 0,
-                right: 0,
-                left: 0,
-                bottom: 0,
-                width: '100%',
+            // 1. Top row expands height to 100% and closes gap, pushing bottom row downwards
+            tlPush.to(topRow, {
                 height: '100%',
+                gap: '0rem',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 2. Bottom row squishes down in height to 0% and collapses
+            tlPush.to(bottomRow, {
+                height: '0%',
+                marginTop: '0rem',
+                opacity: 0,
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 3. Right panel column expands width from 34% to 100%, physically pushing left elements
+            tlPush.to(topPanel, {
+                width: '100%',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 4. Left title squishes horizontally from 66% width to 0% and fades out
+            tlPush.to(mainTitle, {
+                width: '0%',
+                opacity: 0,
+                x: -40,
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 5. Bottom media matrix squishes horizontally from 66% to 0%
+            tlPush.to(bottomMedia, {
+                width: '0%',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 6. Sticky viewport padding transitions to 0 so expanded panel touches all edges
+            tlPush.to(viewport, {
+                padding: '0rem',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 7. Panel inner styling expands to full viewport sleek view
+            tlPush.to(panelInner, {
                 borderRadius: 0,
                 backgroundColor: '#090909',
                 borderColor: 'rgba(255, 255, 255, 0.08)',
@@ -768,23 +817,23 @@
                 duration: 1
             }, 0);
 
-            // Content inside panel scales up and centers
-            tl.fromTo(content, {
+            // 8. Panel content scales up and centers
+            tlPush.fromTo(content, {
                 scale: 0.95
             }, {
-                scale: 1.2,
+                scale: 1.25,
                 ease: 'power2.inOut',
                 duration: 1
             }, 0);
 
-            // Badges reveal with stagger
-            tl.from(badges, {
+            // 9. Badges stagger in
+            tlPush.from(badges, {
                 y: 20,
                 opacity: 0,
                 stagger: 0.05,
                 duration: 0.5,
                 ease: 'power2.out'
-            }, 0.2);
+            }, 0.25);
         });
 
         // 2. Section 2: Split Screen Animation (Left-to-Right title, Left Matrix fills vertically, Right Panel fills downwards into 50/50 split)
