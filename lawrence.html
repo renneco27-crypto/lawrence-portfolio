@@ -378,6 +378,85 @@
             gap: 6px;
         }
 
+        /* Section 3 Fling & Extra Card Upward Full Fill */
+        .section-fling .expanding-extra-card {
+            position: absolute;
+            bottom: 3.5rem;
+            right: 4.5rem;
+            width: calc(34% - 1rem);
+            height: calc(42% - 1rem);
+            border: 1px dashed #333;
+            border-radius: 4px;
+            padding: 2.5rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #0e0e0e;
+            z-index: 15;
+            overflow: hidden;
+            will-change: top, left, right, bottom, width, height, background-color, border-color, border-radius;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-fling .expanding-extra-card .extra-header {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            color: #e63946;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-fling .expanding-extra-card .extra-text {
+            font-size: 2.2rem;
+            color: #ffffff;
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .section-fling .expanding-extra-card .extra-desc {
+            font-size: 1.35rem;
+            line-height: 1.45;
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            max-width: 700px;
+        }
+
+        .section-fling .expanding-extra-card .extra-arrow {
+            font-size: 2rem;
+            color: #f4a261;
+            align-self: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        /* Return Hero Section */
+        .return-hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 120vh;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .return-hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            pointer-events: none;
+        }
+
         @media (max-width: 900px) {
             .sticky-viewport {
                 padding: 2rem 1.5rem;
@@ -537,8 +616,8 @@
             </div>
         </section>
 
-        <!-- Section 3: Mistral-style Push & Squish Sticky Scroll -->
-        <section class="mistral-section section-push" id="section-cloud">
+        <!-- Section 3: Fling Out & Upward Fill (CLOUD & DEVOPS 03) -->
+        <section class="mistral-section section-fling" id="section-cloud">
             <div class="sticky-viewport">
                 <!-- Top Row -->
                 <div class="section-top-row">
@@ -547,19 +626,12 @@
                         <h2>Code built</h2>
                         <h2>to scale.</h2>
                     </div>
-                    <!-- Right Panel Column -->
+                    <!-- Right Panel Column (Flings Right) -->
                     <div class="col-top-panel">
                         <div class="expanding-panel-inner">
                             <div class="panel-content">
                                 <span class="panel-kicker">DISTRIBUTED ARCHITECTURE</span>
                                 <p>Developing microservices and distributed computing pipelines with modern cloud tooling and DevOps workflows.</p>
-                                <div class="stack-list">
-                                    <span>TypeScript</span>
-                                    <span>Go</span>
-                                    <span>Docker</span>
-                                    <span>Kubernetes</span>
-                                    <span>CI/CD</span>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -567,6 +639,7 @@
 
                 <!-- Bottom Row -->
                 <div class="section-bottom-row">
+                    <!-- Bottom Left Matrix (Flings Down) -->
                     <div class="col-bottom-media">
                         <div class="color-matrix">
                             <div class="block b-darkred"></div>
@@ -577,11 +650,37 @@
                             <div class="block b-red"></div>
                         </div>
                     </div>
-                    <div class="col-bottom-extra">
-                        <span class="extra-header">PIPELINE & SCALE</span>
-                        <div class="extra-text">Containerization & CI/CD</div>
-                        <div class="extra-arrow">↘</div>
+                    <div class="col-bottom-extra-anchor" style="width: 34%;"></div>
+                </div>
+
+                <!-- Expanding Extra Card (Fills lower half first, then upwards to fill entire viewport) -->
+                <div class="expanding-extra-card">
+                    <span class="extra-header">// CLOUD & DEVOPS 03</span>
+                    <div class="extra-text">PIPELINE & SCALE</div>
+                    <div class="extra-arrow">↘</div>
+                    <p class="extra-desc">Orchestrating microservices, distributed pipelines, and cloud native scaling with automated CI/CD.</p>
+                    <div class="stack-list">
+                        <span>TypeScript</span>
+                        <span>Go</span>
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                        <span>CI/CD</span>
+                        <span>AWS</span>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Return to Original Hero Page with Interactive Node Network & Lawrence Manzo Cortes -->
+        <section class="return-hero-section">
+            <div id="reverse-pixel-transition" class="pixel-transition reverse-pixel-transition">
+                <h2 class="pixel-text">LAWRENCE</h2>
+            </div>
+            <div class="return-hero-content">
+                <h1>Lawrence Manzo Cortes</h1>
+                <div class="subtitle">BSIT Student & Developer</div>
+                <div class="terminal-line">
+                    > system.ready("portfolio"); <span class="blinker"></span>
                 </div>
             </div>
         </section>
@@ -690,54 +789,60 @@
         
         animate();
 
-        // --- Pixel Transition ---
-        const pixelContainer = document.getElementById('pixel-transition');
-        const pixelCols = 24;
-        const pixelRows = 16;
-        const pixelBlocks = [];
+        // --- Pixel Transitions ---
+        function initPixelTransition(containerId, isReverse = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const cols = 24;
+            const rows = 16;
+            const blocks = [];
 
-        for (let row = 0; row < pixelRows; row++) {
-            for (let col = 0; col < pixelCols; col++) {
-                const block = document.createElement('div');
-                block.classList.add('pixel-block');
-                block.style.width = `calc(${100 / pixelCols}% + 1px)`;
-                block.style.height = `calc(${100 / pixelRows}% + 1px)`;
-                block.style.left = (col * (100 / pixelCols)) + '%';
-                block.style.top = (row * (100 / pixelRows)) + '%';
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const block = document.createElement('div');
+                    block.classList.add('pixel-block');
+                    block.style.width = `calc(${100 / cols}% + 1px)`;
+                    block.style.height = `calc(${100 / rows}% + 1px)`;
+                    block.style.left = (col * (100 / cols)) + '%';
+                    block.style.top = (row * (100 / rows)) + '%';
 
-                const distFromCenter = Math.abs((pixelCols / 2) - col);
-                const distFromBottom = (pixelRows - 1) - row;
+                    const distFromCenter = Math.abs((cols / 2) - col);
+                    const distFromBottom = isReverse ? row : (rows - 1) - row;
 
-                let threshold = (distFromBottom / pixelRows) * 0.5;
-                threshold += (distFromCenter / (pixelCols / 2)) * 0.25;
-                threshold += (Math.random() * 0.1) - 0.03;
-                threshold = Math.min(threshold, 0.92);
-                threshold = Math.max(threshold, 0);
+                    let threshold = (distFromBottom / rows) * 0.5;
+                    threshold += (distFromCenter / (cols / 2)) * 0.25;
+                    threshold += (Math.random() * 0.1) - 0.03;
+                    threshold = Math.min(threshold, 0.92);
+                    threshold = Math.max(threshold, 0);
 
-                pixelContainer.appendChild(block);
-                pixelBlocks.push({ element: block, threshold: threshold });
+                    container.appendChild(block);
+                    blocks.push({ element: block, threshold: threshold });
+                }
             }
+
+            function update() {
+                const rect = container.getBoundingClientRect();
+                const startPoint = window.innerHeight;
+                const endPoint = window.innerHeight * 0.05;
+                let progress = (startPoint - rect.top) / (startPoint - endPoint);
+                progress = Math.max(0, Math.min(1, progress));
+
+                blocks.forEach(block => {
+                    block.element.style.opacity = progress > block.threshold ? '1' : '0';
+                });
+            }
+
+            window.addEventListener('scroll', update);
+            update();
         }
 
-        function updatePixelTransition() {
-            const rect = pixelContainer.getBoundingClientRect();
-            const startPoint = window.innerHeight;
-            const endPoint = window.innerHeight * 0.05;
-            let progress = (startPoint - rect.top) / (startPoint - endPoint);
-            progress = Math.max(0, Math.min(1, progress));
-
-            pixelBlocks.forEach(block => {
-                block.element.style.opacity = progress > block.threshold ? '1' : '0';
-            });
-        }
-
-        window.addEventListener('scroll', updatePixelTransition);
-        updatePixelTransition();
+        initPixelTransition('pixel-transition', false);
+        initPixelTransition('reverse-pixel-transition', true);
 
         // --- GSAP ScrollTrigger Mistral-style Animation ---
         gsap.registerPlugin(ScrollTrigger);
 
-        // 1. Push & Squish mistral sections (Section 1: Architecture 01, Section 3: Cloud 03)
+        // 1. Push & Squish mistral sections (Section 1: Architecture 01)
         document.querySelectorAll('.mistral-section.section-push').forEach((section) => {
             const viewport = section.querySelector('.sticky-viewport');
             const topRow = section.querySelector('.section-top-row');
@@ -939,6 +1044,94 @@
                 duration: 0.35,
                 ease: 'power2.out'
             }, 0.6);
+        }
+
+        // 3. Section 3: Fling Out (Left, Right, Down) & Extra Card Fills Lower Half Then Upward to Full Viewport
+        const flingSection = document.querySelector('.section-fling');
+        if (flingSection) {
+            const title = flingSection.querySelector('.col-main-title');
+            const topPanel = flingSection.querySelector('.col-top-panel');
+            const bottomMedia = flingSection.querySelector('.col-bottom-media');
+            const extraCard = flingSection.querySelector('.expanding-extra-card');
+            const extraDesc = flingSection.querySelector('.extra-desc');
+            const extraBadges = flingSection.querySelectorAll('.stack-list span');
+
+            const tlFling = gsap.timeline({
+                scrollTrigger: {
+                    trigger: flingSection,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // Phase 1: All elements fling off to the sides
+            // Title flings to the LEFT
+            tlFling.to(title, {
+                xPercent: -140,
+                opacity: 0,
+                ease: 'power2.in',
+                duration: 0.35
+            }, 0);
+
+            // Top right panel flings to the RIGHT
+            tlFling.to(topPanel, {
+                xPercent: 140,
+                opacity: 0,
+                ease: 'power2.in',
+                duration: 0.35
+            }, 0);
+
+            // Bottom media flings DOWN
+            tlFling.to(bottomMedia, {
+                yPercent: 140,
+                opacity: 0,
+                ease: 'power2.in',
+                duration: 0.35
+            }, 0);
+
+            // Phase 2: Extra card expands to fill the LOWER HALF first
+            tlFling.to(extraCard, {
+                bottom: 0,
+                left: 0,
+                right: 0,
+                width: '100%',
+                height: '50%',
+                borderRadius: 0,
+                borderStyle: 'solid',
+                borderColor: 'rgba(255, 255, 255, 0.1)',
+                backgroundColor: '#0c0c0c',
+                padding: '4rem 6rem',
+                ease: 'power2.inOut',
+                duration: 0.35
+            }, 0.3);
+
+            // Phase 3: Extra card then fills UPWARDS to cover the entire viewport
+            tlFling.to(extraCard, {
+                top: 0,
+                height: '100%',
+                backgroundColor: '#080808',
+                padding: '6rem 8rem',
+                ease: 'power2.inOut',
+                duration: 0.35
+            }, 0.65);
+
+            // Badges & description reveal
+            tlFling.from(extraDesc, {
+                y: 20,
+                opacity: 0,
+                duration: 0.3,
+                ease: 'power2.out'
+            }, 0.7);
+
+            tlFling.from(extraBadges, {
+                y: 20,
+                opacity: 0,
+                stagger: 0.05,
+                duration: 0.3,
+                ease: 'power2.out'
+            }, 0.75);
         }
     </script>
 </body>
