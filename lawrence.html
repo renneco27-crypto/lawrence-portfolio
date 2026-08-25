@@ -784,30 +784,43 @@
                 duration: 1
             }, 0);
 
-            // 4. Left title squishes horizontally from 66% width to 0% and fades out
+            // 4. Left title goes UPWARD (y: -120) and collapses width to 0%
             tlPush.to(mainTitle, {
                 width: '0%',
                 opacity: 0,
-                x: -40,
+                y: -120,
+                x: 0,
                 ease: 'power2.inOut',
                 duration: 1
             }, 0);
 
-            // 5. Bottom media matrix squishes horizontally from 66% to 0%
+            // 5. Bottom media matrix goes DOWNWARD (yPercent: 80) and collapses width
             tlPush.to(bottomMedia, {
                 width: '0%',
+                yPercent: 80,
+                opacity: 0,
                 ease: 'power2.inOut',
                 duration: 1
             }, 0);
 
-            // 6. Sticky viewport padding transitions to 0 so expanded panel touches all edges
+            // 6. Bottom extra card goes to the RIGHT (xPercent: 120)
+            if (bottomExtra) {
+                tlPush.to(bottomExtra, {
+                    xPercent: 120,
+                    opacity: 0,
+                    ease: 'power2.inOut',
+                    duration: 1
+                }, 0);
+            }
+
+            // 7. Sticky viewport padding transitions to 0 so expanded panel touches all edges
             tlPush.to(viewport, {
                 padding: '0rem',
                 ease: 'power2.inOut',
                 duration: 1
             }, 0);
 
-            // 7. Panel inner styling expands to full viewport sleek view
+            // 8. Panel inner styling expands to full viewport sleek view
             tlPush.to(panelInner, {
                 borderRadius: 0,
                 backgroundColor: '#090909',
@@ -817,7 +830,7 @@
                 duration: 1
             }, 0);
 
-            // 8. Panel content scales up and centers
+            // 9. Panel content scales up and centers
             tlPush.fromTo(content, {
                 scale: 0.95
             }, {
@@ -826,7 +839,7 @@
                 duration: 1
             }, 0);
 
-            // 9. Badges stagger in
+            // 10. Badges stagger in
             tlPush.from(badges, {
                 y: 20,
                 opacity: 0,
