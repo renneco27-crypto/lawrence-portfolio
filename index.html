@@ -1316,9 +1316,28 @@
                 <div style="text-align: center; padding: 2rem;">
                     <div id="modalTitle" style="font-size: 2.2rem; font-weight: 300; margin-bottom: 0.5rem;"></div>
                     <div id="modalSub" style="font-family: 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 2px; color: #f4a261;"></div>
-    <!-- Animation Script -->
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeLightboxDirect()">✕</button>
+            <div class="lightbox-preview" id="lightboxPreview">
+                <div style="text-align: center; padding: 2rem;">
+                    <div id="modalTitle" style="font-size: 2.2rem; font-weight: 300; margin-bottom: 0.5rem;"></div>
+                    <div id="modalSub" style="font-family: 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 2px; color: #f4a261;"></div>
+                </div>
+            </div>
+            <div class="lightbox-details">
+                <div>
+                    <div id="modalType" style="font-family: 'Courier New', monospace; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: #e63946; margin-bottom: 0.25rem;"></div>
+                    <h3 id="modalHeading" style="font-size: 1.4rem; color: #fff;"></h3>
+                </div>
+                <div id="modalDim" style="font-family: 'Courier New', monospace; font-size: 0.85rem; color: #777;"></div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        /* ── NODE CANVAS ─────────────────────────────────────────── */
+        /* ── NODE CANVAS ── */
         const canvas = document.getElementById('node-canvas');
         const ctx    = canvas.getContext('2d');
         let W, H, particles = [];
@@ -1327,7 +1346,6 @@
 
         window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
         window.addEventListener('mouseout',  ()  => { mx = null; my = null; });
-
         function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
         window.addEventListener('resize', resize); resize();
 
@@ -1347,7 +1365,6 @@
             }
         }
         for(let i=0;i<N;i++) particles.push(new P());
-
         (function loop() {
             ctx.clearRect(0,0,W,H);
             for(let i=0;i<N;i++) {
@@ -1374,43 +1391,56 @@
             requestAnimationFrame(loop);
         })();
 
-        /* ── PIXEL EATING (nom nom) ──────────────────────────────── */
-        function buildPixels(id, eatUp) {
-            const c = document.getElementById(id); if (!c) return;
-            c.style.cssText += ';position:relative;overflow:hidden;';
-            const COLS=20, ROWS=10, blocks=[];
-            for(let r=0;r<ROWS;r++) for(let col=0;col<COLS;col++) {
-                const el=document.createElement('div');
-                const rowRank = eatUp ? ROWS-1-r : r;
-                el.style.cssText=`position:absolute;background:#fff;`+
-                    `left:${col/COLS*100}%;top:${r/ROWS*100}%;`+
-                    `width:calc(${100/COLS}% + 1px);height:calc(${100/ROWS}% + 1px);`+
-                    `transform:scaleY(0);`+
-                    `transform-origin:${eatUp?'bottom':'top'};`;
-                c.appendChild(el);
-                const delay = rowRank*0.07 + Math.random()*0.07;
-                blocks.push({el, delay});
-            }
-            const mx2=Math.max(...blocks.map(b=>b.delay));
-            blocks.forEach(b=>b.t = b.delay/(mx2+0.08));
+        /* ── PIXEL EATING — exact dfj.html logic (opacity 0→1, threshold per block) ── */
+        function buildPixels(containerId, reverse) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const columns = 24, rows = 16;
+            const blocks = [];
 
-            function tick() {
-                const rect=c.getBoundingClientRect();
-                const p=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height*.5)));
-                blocks.forEach(b=>{
-                    const s = p>b.t ? Math.min(1,(p-b.t)/0.12) : 0;
-                    b.el.style.transform=`scaleY(${s})`;
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < columns; col++) {
+                    const block = document.createElement('div');
+                    block.classList.add('pixel-block');
+                    block.style.width  = `calc(${100 / columns}% + 1px)`;
+                    block.style.height = `calc(${100 / rows}% + 1px)`;
+                    block.style.left   = (col * (100 / columns)) + '%';
+                    block.style.top    = (row * (100 / rows)) + '%';
+
+                    const distFromCenter = Math.abs((columns / 2) - col);
+                    // reverse=false: bottom rows eat first (nom nom upward)
+                    // reverse=true:  top rows eat first (reverse sequence)
+                    const distFromBottom = reverse ? row : (rows - 1) - row;
+
+                    let threshold = (distFromBottom / rows) * 0.5;
+                    threshold += (distFromCenter / (columns / 2)) * 0.25;
+                    threshold += (Math.random() * 0.1) - 0.03;
+                    threshold = Math.min(threshold, 0.92);
+                    threshold = Math.max(threshold, 0);
+
+                    container.appendChild(block);
+                    blocks.push({ element: block, threshold });
+                }
+            }
+
+            window.addEventListener('scroll', () => {
+                const rect = container.getBoundingClientRect();
+                const startPoint = window.innerHeight;
+                const endPoint   = window.innerHeight * 0.05;
+                let progress = (startPoint - rect.top) / (startPoint - endPoint);
+                progress = Math.max(0, Math.min(1, progress));
+                blocks.forEach(b => {
+                    b.element.style.opacity = progress > b.threshold ? '1' : '0';
                 });
-            }
-            window.addEventListener('scroll', tick, {passive:true}); tick();
+            });
         }
-        buildPixels('pixel-transition', true);
-        buildPixels('reverse-pixel-transition', false);
 
-        /* ── GSAP + clip-path scroll animations ──────────────────── */
+        buildPixels('pixel-transition', false);       // eats upward from bottom
+        buildPixels('reverse-pixel-transition', true); // eats downward from top
+
+        /* ── GSAP clip-path panel animations ── */
         gsap.registerPlugin(ScrollTrigger);
 
-        /* helper: clone HTML into a fixed overlay */
         function fixedOverlay(cssExtra, innerHTML) {
             const d = document.createElement('div');
             d.style.cssText = 'position:fixed;top:0;left:0;z-index:50;pointer-events:none;opacity:0;' + cssExtra;
@@ -1419,7 +1449,7 @@
             return d;
         }
 
-        /* ── SECTION 01 · PUSH: panel clips in from right → fullscreen ── */
+        /* SECTION 01 — panel clips in from right edge, exits by clipping UP */
         (() => {
             const sec = document.querySelector('.section-push'); if (!sec) return;
             const title    = sec.querySelector('.col-main-title');
@@ -1434,22 +1464,24 @@
                 src ? src.innerHTML : ''
             );
 
-            const show = ()=>gsap.set(ov,{opacity:1,pointerEvents:'auto'});
-            const hide = ()=>gsap.set(ov,{opacity:0,pointerEvents:'none'});
-
             const tl = gsap.timeline({ scrollTrigger:{
-                trigger:sec, start:'top top', end:'bottom bottom', scrub:1.2,
-                onEnter:show, onLeave:hide, onEnterBack:show, onLeaveBack:hide
+                trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 1.2,
+                onEnter:     () => gsap.set(ov, { opacity:1, clipPath:'inset(0 0 0 100%)', pointerEvents:'auto' }),
+                onLeaveBack: () => gsap.set(ov, { opacity:0, clipPath:'inset(0 0 0 100%)', pointerEvents:'none' }),
             }});
-            tl.to(title,    {x:'-60vw', opacity:0, ease:'power2.in', duration:.5}, 0);
-            tl.to(botMedia, {y:'50vh',  opacity:0, ease:'power2.in', duration:.5}, 0);
-            tl.to(botExtra, {x:'55vw',  opacity:0, ease:'power2.in', duration:.5}, .05);
-            tl.fromTo(ov, {clipPath:'inset(0 0 0 100%)'}, {clipPath:'inset(0 0 0 0%)', ease:'power3.inOut', duration:1}, .1);
+
+            tl.to(title,    { x:'-60vw', opacity:0, ease:'power2.in', duration:.5 }, 0);
+            tl.to(botMedia, { y:'50vh',  opacity:0, ease:'power2.in', duration:.5 }, 0);
+            tl.to(botExtra, { x:'55vw',  opacity:0, ease:'power2.in', duration:.5 }, .05);
+            // Phase 1: clip in from right → fullscreen
+            tl.fromTo(ov, { clipPath:'inset(0 0 0 100%)' }, { clipPath:'inset(0 0 0 0%)',   ease:'power3.inOut', duration:.9 }, .1);
+            // Phase 2: when scrolling past → clip upward off screen
+            tl.to(ov,      { clipPath:'inset(0% 0 100% 0)', ease:'power3.inOut', duration:.9 }, 1.1);
             tl.from(ov.querySelectorAll('.stack-list span'),
-                {y:25, opacity:0, stagger:.06, duration:.4, ease:'power2.out'}, .75);
+                { y:25, opacity:0, stagger:.06, duration:.4, ease:'power2.out' }, .65);
         })();
 
-        /* ── SECTION 02 · SPLIT: L→R title sweep, matrix fills up, panel fills down ── */
+        /* SECTION 02 — title L→R sweep, 50/50 split fills, exits clipping up */
         (() => {
             const sec = document.querySelector('.section-split'); if (!sec) return;
             const title     = sec.querySelector('.col-main-title');
@@ -1471,23 +1503,26 @@
                 srcPanel ? srcPanel.innerHTML : ''
             );
 
-            const show = ()=>gsap.set([leftOv,rightOv],{opacity:1});
-            const hide = ()=>gsap.set([leftOv,rightOv],{opacity:0});
-
             const tl = gsap.timeline({ scrollTrigger:{
-                trigger:sec, start:'top top', end:'bottom bottom', scrub:1.2,
-                onEnter:show, onLeave:hide, onEnterBack:show, onLeaveBack:hide
+                trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 1.2,
+                onEnter:     () => gsap.set([leftOv,rightOv], { opacity:1 }),
+                onLeaveBack: () => gsap.set([leftOv,rightOv], { opacity:0 }),
             }});
-            tl.fromTo(title, {x:'-70vw',opacity:0}, {x:0, opacity:1, ease:'power2.out', duration:.3}, 0);
-            tl.to(title,     {y:'-80px', opacity:0, ease:'power2.in', duration:.25}, .35);
-            tl.to(extraCard, {y:80,      opacity:0, ease:'power2.in', duration:.25}, .35);
-            tl.fromTo(leftOv,  {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)',  ease:'power3.inOut', duration:.55}, .3);
-            tl.fromTo(rightOv, {clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0% 0)',  ease:'power3.inOut', duration:.55}, .3);
+
+            tl.fromTo(title, { x:'-70vw', opacity:0 }, { x:0, opacity:1, ease:'power2.out', duration:.3 }, 0);
+            tl.to(title,     { y:'-80px', opacity:0, ease:'power2.in', duration:.25 }, .35);
+            tl.to(extraCard, { y:80,      opacity:0, ease:'power2.in', duration:.25 }, .35);
+            // Fill in
+            tl.fromTo(leftOv,  { clipPath:'inset(100% 0 0 0)' }, { clipPath:'inset(0% 0 0 0)',  ease:'power3.inOut', duration:.55 }, .3);
+            tl.fromTo(rightOv, { clipPath:'inset(0 0 100% 0)' }, { clipPath:'inset(0 0 0% 0)',  ease:'power3.inOut', duration:.55 }, .3);
+            // Exit upward
+            tl.to(leftOv,  { clipPath:'inset(0% 0 100% 0)', ease:'power3.inOut', duration:.45 }, 1.05);
+            tl.to(rightOv, { clipPath:'inset(0% 0 100% 0)', ease:'power3.inOut', duration:.45 }, 1.05);
             tl.from(rightOv.querySelectorAll('.stack-list span'),
-                {y:25, opacity:0, stagger:.06, duration:.3, ease:'power2.out'}, .78);
+                { y:25, opacity:0, stagger:.06, duration:.3, ease:'power2.out' }, .78);
         })();
 
-        /* ── SECTION 03 · FLING + RISE: tri-directional exit, card rises from bottom ── */
+        /* SECTION 03 — tri-fling, card rises from bottom, exits upward */
         (() => {
             const sec = document.querySelector('.section-fling'); if (!sec) return;
             const title    = sec.querySelector('.col-main-title');
@@ -1502,24 +1537,25 @@
                 srcExtra ? srcExtra.innerHTML : ''
             );
 
-            const show = ()=>gsap.set(ov,{opacity:1});
-            const hide = ()=>gsap.set(ov,{opacity:0});
-
             const tl = gsap.timeline({ scrollTrigger:{
-                trigger:sec, start:'top top', end:'bottom bottom', scrub:1.2,
-                onEnter:show, onLeave:hide, onEnterBack:show, onLeaveBack:hide
+                trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 1.2,
+                onEnter:     () => gsap.set(ov, { opacity:1 }),
+                onLeaveBack: () => gsap.set(ov, { opacity:0 }),
             }});
-            tl.to(title,    {x:'-100vw', opacity:0, ease:'power3.in', duration:.35}, 0);
-            tl.to(topPanel, {x:'100vw',  opacity:0, ease:'power3.in', duration:.35}, 0);
-            tl.to(botMedia, {y:'60vh',   opacity:0, ease:'power3.in', duration:.35}, .05);
-            tl.fromTo(ov, {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)', ease:'power3.inOut', duration:.65}, .3);
+
+            tl.to(title,    { x:'-100vw', opacity:0, ease:'power3.in', duration:.35 }, 0);
+            tl.to(topPanel, { x:'100vw',  opacity:0, ease:'power3.in', duration:.35 }, 0);
+            tl.to(botMedia, { y:'60vh',   opacity:0, ease:'power3.in', duration:.35 }, .05);
+            // Rise from bottom
+            tl.fromTo(ov, { clipPath:'inset(100% 0 0 0)' }, { clipPath:'inset(0% 0 0 0)', ease:'power3.inOut', duration:.65 }, .3);
+            // Exit upward
+            tl.to(ov, { clipPath:'inset(0% 0 100% 0)', ease:'power3.inOut', duration:.5 }, 1.15);
             tl.from(ov.querySelectorAll('.extra-text,.extra-desc,.stack-list span'),
-                {y:30, opacity:0, stagger:.07, duration:.35, ease:'power2.out'}, .88);
+                { y:30, opacity:0, stagger:.07, duration:.35, ease:'power2.out' }, .85);
         })();
 
-        /* ── Stagger reveals: Experience, Projects, Design, Contact ── */
-        ['#section-experience','#section-projects','#section-design','#section-contact']
-        .forEach(id => {
+        /* Stagger reveals for later sections */
+        ['#section-experience','#section-projects','#section-design','#section-contact'].forEach(id => {
             const el = document.querySelector(id); if (!el) return;
             gsap.from(el.querySelectorAll(
                 '.exp-detail-card,.metric-tile,.proj-card,.banner-frame,.logo-frame,.contact-sheet'
@@ -1529,7 +1565,7 @@
             });
         });
 
-        /* ── Lightbox ── */
+        /* Lightbox */
         const modal = document.getElementById('lightboxModal');
         function openLightbox(title, type, dim, mainText, subText) {
             document.getElementById('modalTitle').textContent   = mainText;
