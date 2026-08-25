@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lawrence Manzo Cortes | Developer</title>
+    <title>Lawrence Manzo Cortes | Developer & Brand Designer</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <style>
@@ -17,9 +17,10 @@
         body, html {
             width: 100%;
             min-height: 100%;
-            background-color: #050505; /* Deep black */
+            background-color: #050505; /* Deep void black */
             color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
         }
 
         /* --- Global Swiss Minimalist Navbar --- */
@@ -34,9 +35,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 2.5rem;
-            background: rgba(5, 5, 5, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(5, 5, 5, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid #1a1a1a;
             box-sizing: border-box;
         }
@@ -62,7 +63,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 1.8rem;
+            gap: 1.6rem;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -70,7 +71,7 @@
 
         .nav-links a {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: #888888;
@@ -78,8 +79,7 @@
             transition: color 0.2s ease;
         }
 
-        .nav-links a:hover,
-        .nav-links a.active {
+        .nav-links a:hover {
             color: #ffffff;
         }
 
@@ -138,34 +138,6 @@
             fill: currentColor;
         }
 
-        .swiss-footer {
-            position: relative;
-            z-index: 10;
-            border-top: 1px solid #1a1a1a;
-            background: #050505;
-            padding: 3rem 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: "Courier New", monospace;
-            font-size: 0.8rem;
-            color: #666666;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            box-sizing: border-box;
-        }
-
-        .swiss-footer a {
-            color: #888888;
-            text-decoration: none;
-            margin-left: 1.5rem;
-            transition: color 0.2s ease;
-        }
-
-        .swiss-footer a:hover {
-            color: #ffffff;
-        }
-
         /* Canvas Background */
         #node-canvas {
             position: fixed;
@@ -190,20 +162,20 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            pointer-events: none; /* Allows cursor interaction with canvas */
+            pointer-events: none;
             background: transparent;
         }
 
         h1 {
-            font-size: 3.5rem;
+            font-size: 3.8rem;
             font-weight: 300;
-            letter-spacing: -1px;
+            letter-spacing: -1.5px;
             margin-bottom: 0.5rem;
             color: #ffffff;
         }
 
         .subtitle {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: #888888;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -216,7 +188,7 @@
             font-size: 1.1rem;
             color: #cccccc;
             background: transparent;
-            padding: 10px 15px;
+            padding: 10px 18px;
             border-left: 2px solid #333;
         }
 
@@ -233,19 +205,6 @@
         @keyframes blink {
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.2rem;
-            }
-            .subtitle {
-                font-size: 0.9rem;
-            }
-            .terminal-line {
-                font-size: 0.9rem;
-            }
         }
 
         /* Scrolling Container */
@@ -314,6 +273,7 @@
             height: 52%;
             gap: 2rem;
             position: relative;
+            will-change: height, gap;
         }
 
         .col-main-title {
@@ -321,7 +281,9 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            will-change: transform, opacity;
+            will-change: transform, opacity, width;
+            overflow: hidden;
+            white-space: nowrap;
         }
 
         .col-main-title .section-tag {
@@ -391,7 +353,7 @@
             justify-content: center;
             transform-origin: center;
             will-change: transform;
-            max-width: 700px;
+            max-width: 750px;
         }
 
         .panel-kicker {
@@ -435,12 +397,13 @@
             width: 100%;
             height: 42%;
             gap: 2rem;
-            will-change: transform, opacity;
+            will-change: height, opacity, margin-top;
         }
 
         .col-bottom-media {
             width: 66%;
             height: 100%;
+            will-change: width, transform, opacity;
         }
 
         .color-matrix {
@@ -479,6 +442,7 @@
             flex-direction: column;
             justify-content: space-between;
             background: rgba(255, 255, 255, 0.015);
+            will-change: transform, opacity;
         }
 
         .col-bottom-extra .extra-header {
@@ -501,7 +465,7 @@
             align-self: flex-end;
         }
 
-        /* Split Section Custom Styling */
+        /* Split Section Custom Styling (Section 2) */
         .section-split .split-left-matrix {
             position: absolute;
             bottom: 3.5rem;
@@ -577,82 +541,401 @@
             margin-bottom: 1rem;
         }
 
-        /* Return Hero Section */
-        .return-hero-section {
-            position: relative;
+        /* Chapter 04: Experience & Government Discipline Section */
+        .section-exp-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
             width: 100%;
-            min-height: 120vh;
-            background: transparent;
+            height: 100%;
+            align-items: center;
+        }
+
+        .exp-detail-card {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 4px;
+            padding: 3rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .exp-metrics-column {
+            display: grid;
+            grid-template-rows: repeat(4, 1fr);
+            gap: 1rem;
+            height: 100%;
+        }
+
+        .metric-tile {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 3px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-tile .num {
+            font-family: "Courier New", monospace;
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #ffffff;
+        }
+
+        .metric-tile .lbl {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Chapter 05: Projects Showcase */
+        .projects-deck {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .proj-card {
+            background: #0e0e0e;
+            border: 1px solid #222;
+            border-radius: 4px;
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease;
+        }
+
+        .proj-card:hover {
+            border-color: #555;
+        }
+
+        .proj-kicker {
+            font-family: "Courier New", monospace;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            color: #f4a261;
+            margin-bottom: 0.5rem;
+        }
+
+        .proj-title {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .proj-desc {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #aaa;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .proj-actions {
+            display: flex;
+            gap: 1rem;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .proj-actions a {
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #444;
+            padding-bottom: 2px;
+        }
+
+        .proj-actions a:hover {
+            color: #f4a261;
+            border-color: #f4a261;
+        }
+
+        /* Chapter 06: Banners & Graphic Design Showcase */
+        .design-reel {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .banner-frame {
+            border: 1px solid #282828;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #1f0808 0%, #3a0e0e 50%, #080808 100%);
+            height: 280px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            z-index: 10;
+            padding: 2rem;
+            cursor: pointer;
         }
 
-        .return-hero-content {
+        .logo-frame {
+            border: 1px solid #282828;
+            border-radius: 4px;
+            background: #0f0f0f;
+            height: 280px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo-sym {
+            font-size: 3.5rem;
+            font-weight: 200;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        /* Chapter 07: Contact & Credentials */
+        .contact-deck {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
             width: 100%;
-            pointer-events: none;
+            margin-top: 2rem;
+        }
+
+        .contact-sheet {
+            background: #0d0d0d;
+            border: 1px solid #222;
+            border-radius: 4px;
+            padding: 2.5rem;
+        }
+
+        .field {
+            margin-bottom: 1.25rem;
+        }
+
+        .field label {
+            display: block;
+            font-family: "Courier New", monospace;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 0.4rem;
+        }
+
+        .field input, .field textarea {
+            width: 100%;
+            background: #141414;
+            border: 1px solid #282828;
+            border-radius: 2px;
+            padding: 10px 14px;
+            color: #ffffff;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .field input:focus, .field textarea:focus {
+            border-color: #ffffff;
+        }
+
+        .btn-dispatch {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #050505;
+            background: #ffffff;
+            border: 1px solid #ffffff;
+            padding: 12px 24px;
+            border-radius: 2px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .btn-dispatch:hover {
+            background: #f4a261;
+            border-color: #f4a261;
+        }
+
+        .social-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-card {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 3px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+
+        .social-card:hover {
+            border-color: #555;
+            background: #1c1c1c;
+            color: #f4a261;
+        }
+
+        .social-card .name {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .social-card .handle {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 0.5rem;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(16px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            background: #0f0f0f;
+            border: 1px solid #282828;
+            border-radius: 4px;
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lightbox-preview {
+            width: 100%;
+            height: 420px;
+            background: #141414;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-details {
+            padding: 2rem;
+            border-top: 1px solid #1f1f1f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #444;
+            color: #ffffff;
+            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: #ffffff;
+            color: #050505;
+        }
+
+        /* Swiss Architectural Global Footer */
+        .swiss-footer {
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid #1a1a1a;
+            background: #050505;
+            padding: 3rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            color: #666666;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-sizing: border-box;
+        }
+
+        .swiss-footer a {
+            color: #888888;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .swiss-footer a:hover {
+            color: #ffffff;
         }
 
         @media (max-width: 900px) {
-            .sticky-viewport {
-                padding: 2rem 1.5rem;
-            }
-            .section-top-row {
-                flex-direction: column;
-                height: auto;
-            }
-            .col-main-title {
-                width: 100%;
-            }
-            .col-main-title h2 {
-                font-size: 2.8rem;
-            }
-            .expanding-panel-inner {
-                position: relative;
-                top: auto;
-                right: auto;
-                width: 100%;
-                height: auto;
-                margin-top: 1rem;
-            }
-            .section-split .split-left-matrix {
-                position: relative;
-                bottom: auto;
-                left: auto;
-                width: 100%;
-                height: 200px;
-                margin-top: 1rem;
-            }
-            .section-bottom-row {
-                display: none;
-            }
+            .sticky-viewport { padding: 2rem 1.5rem; }
+            .section-top-row { flex-direction: column; height: auto; }
+            .col-main-title { width: 100%; }
+            .col-main-title h2 { font-size: 2.8rem; }
+            .expanding-panel-inner { position: relative; top: auto; right: auto; width: 100%; height: auto; margin-top: 1rem; }
+            .section-split .split-left-matrix { position: relative; bottom: auto; left: auto; width: 100%; height: 200px; margin-top: 1rem; }
+            .section-bottom-row { display: none; }
+            .section-exp-grid, .projects-deck, .design-reel, .contact-deck { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <!-- Global Swiss Minimalist Navbar -->
     <nav class="swiss-nav">
-        <a href="index.html" class="nav-logo">LC<span>.</span>DEV <span class="tag">// 2026</span></a>
+        <a href="#top" class="nav-logo">LC<span>.</span>DEV <span class="tag">// 2026</span></a>
         <ul class="nav-links">
-            <li><a href="about.html#about">About</a></li>
-            <li><a href="about.html#developer">Developer</a></li>
-            <li><a href="about.html#skills">Skills</a></li>
-            <li><a href="about.html#experience">Experience</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="design.html">Design</a></li>
-            <li><a href="about.html#certifications">Certifications</a></li>
-            <li><a href="about.html#contact">Contact</a></li>
+            <li><a href="#section-architecture">About</a></li>
+            <li><a href="#section-backend">Developer</a></li>
+            <li><a href="#section-cloud">Skills</a></li>
+            <li><a href="#section-experience">Experience</a></li>
+            <li><a href="#section-projects">Projects</a></li>
+            <li><a href="#section-design">Design</a></li>
+            <li><a href="#section-contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <a href="about.html#contact" class="btn-resume">Resume PDF ↘</a>
+            <a href="https://dev.lawrencecortes.flashhub.net/api/resume/download" target="_blank" rel="noopener noreferrer" class="btn-resume">Resume PDF ↘</a>
             <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener" class="btn-github" aria-label="GitHub Profile">
                 <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.02 3.26 9.28 7.79 10.78.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.17.69-3.84-1.36-3.84-1.36-.52-1.31-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.39-1.25.71-1.54-2.53-.29-5.19-1.27-5.19-5.63 0-1.24.44-2.26 1.18-3.06-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.34-5.21 5.62.41.36.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.21.66.79.55A10.53 10.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5Z"></path></svg>
             </a>
@@ -663,10 +946,9 @@
     <canvas id="node-canvas"></canvas>
 
     <!-- Main Content (Hero) -->
-    <header class="content-wrapper">
+    <header class="content-wrapper" id="top">
         <h1>Lawrence Manzo Cortes</h1>
-        <div class="subtitle">BSIT Student & Developer</div>
-        
+        <div class="subtitle">BSIT Student & Developer · Brand Designer</div>
         <div class="terminal-line">
             > system.init("portfolio"); <span class="blinker"></span>
         </div>
@@ -679,22 +961,22 @@
             <h2 class="pixel-text">LAWRENCE</h2>
         </div>
 
-        <!-- Section 1: Mistral-style Push & Squish Sticky Scroll -->
+        <!-- Section 1: Mistral-style Push & Squish Sticky Scroll (About & Architecture) -->
         <section class="mistral-section section-push" id="section-architecture">
             <div class="sticky-viewport">
                 <!-- Top Row (expands height, pushes bottom row down) -->
                 <div class="section-top-row">
                     <div class="col-main-title">
-                        <span class="section-tag">// ARCHITECTURE 01</span>
-                        <h2>Frontier Dev.</h2>
-                        <h2>In your hands.</h2>
+                        <span class="section-tag">// 01 ABOUT & ARCHITECTURE</span>
+                        <h2>Developer by code.</h2>
+                        <h2>Designer by eye.</h2>
                     </div>
                     <!-- Right Panel Column (expands width, pushes left column) -->
                     <div class="col-top-panel">
                         <div class="expanding-panel-inner">
                             <div class="panel-content">
                                 <span class="panel-kicker">FULL-STACK MATRIX</span>
-                                <p>Building full-stack web applications to solve complex problems with stark efficiency.</p>
+                                <p>Building full-stack web applications and resilient systems to solve complex problems with stark efficiency.</p>
                                 <div class="stack-list">
                                     <span>React</span>
                                     <span>Next.js</span>
@@ -728,13 +1010,13 @@
             </div>
         </section>
 
-        <!-- Section 2: Split Screen Sticky Scroll (BACKEND & SYSTEMS 02) -->
+        <!-- Section 2: Split Screen Sticky Scroll (Developer Profile & Mindset) -->
         <section class="mistral-section section-split" id="section-backend">
             <div class="sticky-viewport">
                 <!-- Top Row -->
                 <div class="section-top-row">
                     <div class="col-main-title">
-                        <span class="section-tag">// BACKEND & SYSTEMS 02</span>
+                        <span class="section-tag">// 02 DEVELOPER & SYSTEMS</span>
                         <h2>Craft meets</h2>
                         <h2>precision.</h2>
                     </div>
@@ -766,11 +1048,12 @@
                 <!-- Right Split Panel: Engineering Depth (fills downwards) -->
                 <div class="expanding-panel-inner">
                     <div class="panel-content">
-                        <span class="panel-kicker">ENGINEERING DEPTH</span>
-                        <p>Architecting resilient backend systems and elegant cloud infrastructures designed for high concurrency.</p>
+                        <span class="panel-kicker">ENGINEERING DEPTH · ORMOC CITY</span>
+                        <p>I build full-stack apps with Next.js, Node.js, and PostgreSQL — nothing fancy, just clean code that actually runs in production.</p>
                         <div class="stack-list">
                             <span>Python</span>
-                            <span>Django</span>
+                            <span>Java</span>
+                            <span>Spring Boot</span>
                             <span>PostgreSQL</span>
                             <span>Redis</span>
                             <span>REST APIs</span>
@@ -780,13 +1063,13 @@
             </div>
         </section>
 
-        <!-- Section 3: Fling Out & Upward Fill (CLOUD & DEVOPS 03) -->
+        <!-- Section 3: Fling Out & Upward Fill (Skills & Cloud DevOps) -->
         <section class="mistral-section section-fling" id="section-cloud">
             <div class="sticky-viewport">
                 <!-- Top Row -->
                 <div class="section-top-row">
                     <div class="col-main-title">
-                        <span class="section-tag">// CLOUD & DEVOPS 03</span>
+                        <span class="section-tag">// 03 CLOUD & SKILLS</span>
                         <h2>Code built</h2>
                         <h2>to scale.</h2>
                     </div>
@@ -829,14 +1112,183 @@
                         <span>Docker</span>
                         <span>Kubernetes</span>
                         <span>CI/CD</span>
-                        <span>AWS</span>
+                        <span>Azure</span>
+                        <span>GCP</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Return to Hero Canvas Space -->
-        <section class="return-hero-section">
+        <!-- Section 4: Experience & Government Discipline -->
+        <section class="mistral-section" id="section-experience" style="height: 180vh;">
+            <div class="sticky-viewport">
+                <div class="section-top-row" style="height: 25%;">
+                    <div class="col-main-title" style="width: 100%;">
+                        <span class="section-tag">// 04 DISCIPLINE & EXPERIENCE</span>
+                        <h2 style="font-size: 3.5rem;">Accounting Precision.</h2>
+                    </div>
+                </div>
+                <div class="section-exp-grid" style="height: 75%;">
+                    <div class="exp-detail-card">
+                        <div>
+                            <div style="font-family: 'Courier New', monospace; color: #f4a261; font-size: 0.85rem; letter-spacing: 2px;">GOVERNMENT ACCOUNTING OFFICE · PH</div>
+                            <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem; color: #ffffff;">Accounting Intern</h3>
+                            <p style="color: #aaa; line-height: 1.6; font-weight: 300; font-size: 1.05rem;">Completed administrative and accounting tasks with 98% accuracy, keeping documentation strictly aligned with procedure. Reorganized records, improving document retrieval efficiency by 30% with zero compliance errors.</p>
+                        </div>
+                        <div style="font-family: 'Courier New', monospace; font-size: 0.8rem; color: #777;">TENURE // 04/2024 – 06/2024 · VERIFIED RECORD</div>
+                    </div>
+                    <div class="exp-metrics-column">
+                        <div class="metric-tile">
+                            <div class="num">98%</div>
+                            <div class="lbl">Task Accuracy</div>
+                        </div>
+                        <div class="metric-tile">
+                            <div class="num">100%</div>
+                            <div class="lbl">On-Time Delivery</div>
+                        </div>
+                        <div class="metric-tile">
+                            <div class="num">+30%</div>
+                            <div class="lbl">Retrieval Speed</div>
+                        </div>
+                        <div class="metric-tile">
+                            <div class="num">0</div>
+                            <div class="lbl">Compliance Errors</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Selected Engineering Projects -->
+        <section class="mistral-section" id="section-projects" style="height: 200vh;">
+            <div class="sticky-viewport">
+                <div class="section-top-row" style="height: 25%;">
+                    <div class="col-main-title" style="width: 100%;">
+                        <span class="section-tag">// 05 SELECTED BUILDS</span>
+                        <h2 style="font-size: 3.5rem;">Production Projects.</h2>
+                    </div>
+                </div>
+                <div class="projects-deck" style="height: 75%;">
+                    <div class="proj-card">
+                        <div>
+                            <div class="proj-kicker">PROJECT // 001 · WEB ENGINE</div>
+                            <h3 class="proj-title">CORTES Portfolio Engine</h3>
+                            <p class="proj-desc">Swiss architectural web platform designed with kinetic 2D motion, canvas node network, and GSAP ScrollTrigger timelines.</p>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://dev.lawrencecortes.flashhub.net/" target="_blank" rel="noopener">Live ↗</a>
+                            <a href="https://github.com/renneco27-crypto/lawrence-portfolio" target="_blank" rel="noopener">Source ↗</a>
+                        </div>
+                    </div>
+                    <div class="proj-card">
+                        <div>
+                            <div class="proj-kicker">PROJECT // 002 · BACKEND & DB</div>
+                            <h3 class="proj-title">Enterprise Management API</h3>
+                            <p class="proj-desc">Scalable RESTful API with PostgreSQL relational data models, role-based authentication, and transaction auditing.</p>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener">Architecture ↗</a>
+                        </div>
+                    </div>
+                    <div class="proj-card">
+                        <div>
+                            <div class="proj-kicker">PROJECT // 003 · CI/CD & CLOUD</div>
+                            <h3 class="proj-title">Distributed Cloud Pipelines</h3>
+                            <p class="proj-desc">Automated containerized delivery pipelines utilizing Docker, Kubernetes orchestration, and cloud infrastructure as code.</p>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener">Pipeline ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Brand & Visual Design Showcase (FB Banners & Logos) -->
+        <section class="mistral-section" id="section-design" style="height: 180vh;">
+            <div class="sticky-viewport">
+                <div class="section-top-row" style="height: 25%;">
+                    <div class="col-main-title" style="width: 100%;">
+                        <span class="section-tag">// 06 BRAND & GRAPHIC DESIGN</span>
+                        <h2 style="font-size: 3.5rem;">Banners & Visual Identity.</h2>
+                    </div>
+                </div>
+                <div class="design-reel" style="height: 75%;">
+                    <div class="banner-frame" onclick="openLightbox('CORTES // Developer & Brand Studio', 'FACEBOOK PAGE HEADER BANNER', '820 × 312 PX', 'CORTES STUDIO', 'ENGINEERING × VISUAL IDENTITY')">
+                        <div style="font-size: 2.2rem; font-weight: 300; letter-spacing: -0.02em;">CORTES // STUDIO</div>
+                        <div style="font-family: 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 3px; color: #f4a261; margin-top: 0.5rem;">FB BANNER · 820 × 312 PX</div>
+                        <div style="margin-top: 1rem; font-family: 'Courier New', monospace; font-size: 0.75rem; color: #888;">CLICK TO INSPECT FULLSCREEN ↗</div>
+                    </div>
+                    <div class="logo-frame" onclick="openLightbox('LC Monogram Vector Logotype', 'PAGE & AVATAR LOGO', '512 × 512 PX', 'LC.', 'MINIMALIST MONOGRAM')">
+                        <div class="logo-sym">LC.</div>
+                        <div style="font-family: 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 2px; color: #f4a261;">VECTOR MONOGRAM</div>
+                        <div style="margin-top: 0.5rem; font-family: 'Courier New', monospace; font-size: 0.75rem; color: #888;">512 × 512 PX LOGO ↗</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Credentials & Direct Contact -->
+        <section class="mistral-section" id="section-contact" style="height: 180vh;">
+            <div class="sticky-viewport">
+                <div class="section-top-row" style="height: 25%;">
+                    <div class="col-main-title" style="width: 100%;">
+                        <span class="section-tag">// 07 CREDENTIALS & CONTACT</span>
+                        <h2 style="font-size: 3.5rem;">Let's Build Something.</h2>
+                    </div>
+                </div>
+                <div class="contact-deck" style="height: 75%;">
+                    <div class="contact-sheet">
+                        <h3 style="font-size: 1.4rem; margin-bottom: 1.25rem; font-weight: 400;">Send a Direct Dispatch</h3>
+                        <form onsubmit="event.preventDefault(); alert('Message dispatched. Lawrence will get back to you shortly.');">
+                            <div class="field">
+                                <label>YOUR NAME</label>
+                                <input type="text" placeholder="Jane Doe" required>
+                            </div>
+                            <div class="field">
+                                <label>YOUR EMAIL</label>
+                                <input type="email" placeholder="jane@company.com" required>
+                            </div>
+                            <div class="field">
+                                <label>MESSAGE</label>
+                                <textarea rows="3" placeholder="Tell me about the role, project, or stack..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-dispatch">Transmit Message ↗</button>
+                        </form>
+                    </div>
+                    <div class="contact-sheet" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem; font-weight: 400;">Social Matrix & Resume</h3>
+                            <p style="color: #888; font-size: 0.95rem; font-weight: 300;">Available for 2026 software engineering internships and freelance technical contracts.</p>
+                            <div class="social-matrix">
+                                <a href="https://www.facebook.com/Rennejay.Dev.21" target="_blank" rel="noopener noreferrer" class="social-card">
+                                    <div class="name">Facebook</div>
+                                    <div class="handle">Rennejay.Dev.21 ↗</div>
+                                </a>
+                                <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener noreferrer" class="social-card">
+                                    <div class="name">GitHub</div>
+                                    <div class="handle">renneco27-crypto ↗</div>
+                                </a>
+                                <a href="https://www.linkedin.com/in/lawrence-cortes-788101408" target="_blank" rel="noopener noreferrer" class="social-card">
+                                    <div class="name">LinkedIn</div>
+                                    <div class="handle">lawrence-cortes ↗</div>
+                                </a>
+                                <a href="https://dev.lawrencecortes.flashhub.net/api/resume/download" target="_blank" rel="noopener noreferrer" class="social-card" style="border-color: #e63946;">
+                                    <div class="name" style="color: #e63946;">Resume PDF</div>
+                                    <div class="handle" style="color: #e63946;">Download PDF ↘</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div style="font-family: 'Courier New', monospace; font-size: 0.78rem; color: #666; letter-spacing: 1px; margin-top: 1.5rem;">
+                            LOCATION // ORMOC CITY, LEYTE, PHILIPPINES
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Return to Hero Canvas Space with Reverse Pixel Transition -->
+        <section class="return-hero-section" style="position: relative; width: 100%; min-height: 50vh; background: transparent;">
             <div id="reverse-pixel-transition" class="pixel-transition reverse-pixel-transition">
                 <h2 class="pixel-text">LAWRENCE</h2>
             </div>
@@ -846,14 +1298,35 @@
         <footer class="swiss-footer">
             <div>LC.DEV // ORMOC CITY, PH</div>
             <div>
-                <a href="about.html">ABOUT</a>
-                <a href="projects.html">PROJECTS</a>
-                <a href="design.html">DESIGN</a>
-                <a href="about.html#contact">CONTACT</a>
+                <a href="#top">TOP ↑</a>
+                <a href="#section-architecture">ABOUT</a>
+                <a href="#section-projects">PROJECTS</a>
+                <a href="#section-design">DESIGN</a>
+                <a href="#section-contact">CONTACT</a>
                 <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener">GITHUB ↗</a>
             </div>
         </footer>
     </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeLightboxDirect()">✕</button>
+            <div class="lightbox-preview" id="lightboxPreview">
+                <div style="text-align: center; padding: 2rem;">
+                    <div id="modalTitle" style="font-size: 2.2rem; font-weight: 300; margin-bottom: 0.5rem;"></div>
+                    <div id="modalSub" style="font-family: 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 2px; color: #f4a261;"></div>
+                </div>
+            </div>
+            <div class="lightbox-details">
+                <div>
+                    <div id="modalType" style="font-family: 'Courier New', monospace; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: #e63946; margin-bottom: 0.25rem;"></div>
+                    <h3 id="modalHeading" style="font-size: 1.4rem; color: #fff;"></h3>
+                </div>
+                <div id="modalDim" style="font-family: 'Courier New', monospace; font-size: 0.85rem; color: #777;"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Animation Script -->
     <script>
@@ -887,7 +1360,7 @@
             constructor() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.6; // Speed
+                this.vx = (Math.random() - 0.5) * 0.6;
                 this.vy = (Math.random() - 0.5) * 0.6;
                 this.radius = 1.5;
             }
@@ -896,7 +1369,6 @@
                 this.x += this.vx;
                 this.y += this.vy;
 
-                // Bounce off edges
                 if (this.x < 0 || this.x > width) this.vx *= -1;
                 if (this.y < 0 || this.y > height) this.vy *= -1;
             }
@@ -909,7 +1381,6 @@
             }
         }
 
-        // Initialize particles
         for (let i = 0; i < particleCount; i++) {
             particles.push(new NodeParticle());
         }
@@ -921,7 +1392,6 @@
                 particles[i].update();
                 particles[i].draw();
                 
-                // Connect particles to each other
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
@@ -937,7 +1407,6 @@
                     }
                 }
 
-                // Connect particles to mouse
                 if (mouse.x != null && mouse.y != null) {
                     const dxMouse = particles[i].x - mouse.x;
                     const dyMouse = particles[i].y - mouse.y;
@@ -1008,25 +1477,26 @@
         initPixelTransition('pixel-transition', false);
         initPixelTransition('reverse-pixel-transition', true);
 
-        // --- GSAP ScrollTrigger Mistral-style Animation ---
+        // --- GSAP ScrollTrigger Mistral-style Kinetic Animations ---
         gsap.registerPlugin(ScrollTrigger);
 
-        // 1. Push & Squish mistral sections (Section 1: Architecture 01)
-        document.querySelectorAll('.mistral-section.section-push').forEach((section) => {
-            const viewport = section.querySelector('.sticky-viewport');
-            const topRow = section.querySelector('.section-top-row');
-            const bottomRow = section.querySelector('.section-bottom-row');
-            const mainTitle = section.querySelector('.col-main-title');
-            const topPanel = section.querySelector('.col-top-panel');
-            const bottomMedia = section.querySelector('.col-bottom-media');
-            const bottomExtra = section.querySelector('.col-bottom-extra');
-            const panelInner = section.querySelector('.expanding-panel-inner');
-            const content = section.querySelector('.panel-content');
-            const badges = section.querySelectorAll('.stack-list span');
+        // 1. Chapter 01: In-Flow Push & Squish (Architecture & About)
+        const pushSection = document.querySelector('.section-push');
+        if (pushSection) {
+            const viewport = pushSection.querySelector('.sticky-viewport');
+            const topRow = pushSection.querySelector('.section-top-row');
+            const bottomRow = pushSection.querySelector('.section-bottom-row');
+            const mainTitle = pushSection.querySelector('.col-main-title');
+            const topPanel = pushSection.querySelector('.col-top-panel');
+            const bottomMedia = pushSection.querySelector('.col-bottom-media');
+            const bottomExtra = pushSection.querySelector('.col-bottom-extra');
+            const panelInner = pushSection.querySelector('.expanding-panel-inner');
+            const content = pushSection.querySelector('.panel-content');
+            const badges = pushSection.querySelectorAll('.stack-list span');
 
             const tlPush = gsap.timeline({
                 scrollTrigger: {
-                    trigger: section,
+                    trigger: pushSection,
                     start: 'top top',
                     end: 'bottom bottom',
                     scrub: 1,
@@ -1034,96 +1504,19 @@
                 }
             });
 
-            // 1. Top row expands height to 100% and closes gap, pushing bottom row downwards
-            tlPush.to(topRow, {
-                height: '100%',
-                gap: '0rem',
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
+            tlPush.to(topRow, { height: '100%', gap: '0rem', ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.to(bottomRow, { height: '0%', marginTop: '0rem', opacity: 0, ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.to(topPanel, { width: '100%', ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.to(mainTitle, { width: '0%', opacity: 0, y: -120, x: 0, ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.to(bottomMedia, { width: '0%', yPercent: 80, opacity: 0, ease: 'power2.inOut', duration: 1 }, 0);
+            if (bottomExtra) tlPush.to(bottomExtra, { xPercent: 120, opacity: 0, ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.to(viewport, { padding: '0rem', ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.to(panelInner, { borderRadius: 0, backgroundColor: '#090909', borderColor: 'rgba(255, 255, 255, 0.08)', padding: '6rem 8rem', ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.fromTo(content, { scale: 0.95 }, { scale: 1.25, ease: 'power2.inOut', duration: 1 }, 0);
+            tlPush.from(badges, { y: 20, opacity: 0, stagger: 0.05, duration: 0.5, ease: 'power2.out' }, 0.25);
+        }
 
-            // 2. Bottom row squishes down in height to 0% and collapses
-            tlPush.to(bottomRow, {
-                height: '0%',
-                marginTop: '0rem',
-                opacity: 0,
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
-
-            // 3. Right panel column expands width from 34% to 100%, physically pushing left elements
-            tlPush.to(topPanel, {
-                width: '100%',
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
-
-            // 4. Left title goes UPWARD (y: -120) and collapses width to 0%
-            tlPush.to(mainTitle, {
-                width: '0%',
-                opacity: 0,
-                y: -120,
-                x: 0,
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
-
-            // 5. Bottom media matrix goes DOWNWARD (yPercent: 80) and collapses width
-            tlPush.to(bottomMedia, {
-                width: '0%',
-                yPercent: 80,
-                opacity: 0,
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
-
-            // 6. Bottom extra card goes to the RIGHT (xPercent: 120)
-            if (bottomExtra) {
-                tlPush.to(bottomExtra, {
-                    xPercent: 120,
-                    opacity: 0,
-                    ease: 'power2.inOut',
-                    duration: 1
-                }, 0);
-            }
-
-            // 7. Sticky viewport padding transitions to 0 so expanded panel touches all edges
-            tlPush.to(viewport, {
-                padding: '0rem',
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
-
-            // 8. Panel inner styling expands to full viewport sleek view
-            tlPush.to(panelInner, {
-                borderRadius: 0,
-                backgroundColor: '#090909',
-                borderColor: 'rgba(255, 255, 255, 0.08)',
-                padding: '6rem 8rem',
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
-
-            // 9. Panel content scales up and centers
-            tlPush.fromTo(content, {
-                scale: 0.95
-            }, {
-                scale: 1.25,
-                ease: 'power2.inOut',
-                duration: 1
-            }, 0);
-
-            // 10. Badges stagger in
-            tlPush.from(badges, {
-                y: 20,
-                opacity: 0,
-                stagger: 0.05,
-                duration: 0.5,
-                ease: 'power2.out'
-            }, 0.25);
-        });
-
-        // 2. Section 2: Split Screen Animation (Left-to-Right title, Left Matrix fills vertically, Right Panel fills downwards into 50/50 split)
+        // 2. Chapter 02: Left-to-Right Title Sweep + 50/50 Split Screen
         const splitSection = document.querySelector('.section-split');
         if (splitSection) {
             const title = splitSection.querySelector('.col-main-title');
@@ -1143,79 +1536,16 @@
                 }
             });
 
-            // Phase 1: Title enters from left end of screen to original position (left to right)
-            tlSplit.fromTo(title, {
-                x: -window.innerWidth * 0.7,
-                opacity: 0
-            }, {
-                x: 0,
-                opacity: 1,
-                ease: 'power2.out',
-                duration: 0.35
-            }, 0);
-
-            // Phase 2: Title fades up, extra card drops down
-            tlSplit.to(title, {
-                y: -70,
-                opacity: 0,
-                ease: 'power1.in',
-                duration: 0.35
-            }, 0.4);
-
-            tlSplit.to(extraCard, {
-                y: 100,
-                opacity: 0,
-                ease: 'power1.in',
-                duration: 0.35
-            }, 0.4);
-
-            // Phase 3: Left color matrix fills vertically into 50% width & 100% height (left half)
-            tlSplit.to(leftMatrix, {
-                top: 0,
-                bottom: 'auto',
-                left: 0,
-                width: '50%',
-                height: '100%',
-                ease: 'power2.inOut',
-                duration: 0.6
-            }, 0.35);
-
-            // Phase 4: Right panel fills downwards into 50% width & 100% height (right half)
-            tlSplit.to(rightPanel, {
-                top: 0,
-                bottom: 'auto',
-                left: '50%',
-                right: 0,
-                width: '50%',
-                height: '100%',
-                borderRadius: 0,
-                backgroundColor: '#090909',
-                borderLeft: '1px solid #282828',
-                padding: '5rem 4rem',
-                ease: 'power2.inOut',
-                duration: 0.6
-            }, 0.35);
-
-            // Content scales and centers in the right half
-            tlSplit.fromTo(content, {
-                scale: 0.95
-            }, {
-                scale: 1.15,
-                ease: 'power2.inOut',
-                duration: 0.6
-            }, 0.35);
-
-            // Badges reveal with stagger
-            tlSplit.from(badges, {
-                y: 20,
-                opacity: 0,
-                stagger: 0.05,
-                duration: 0.35,
-                ease: 'power2.out'
-            }, 0.6);
+            tlSplit.fromTo(title, { x: -window.innerWidth * 0.7, opacity: 0 }, { x: 0, opacity: 1, ease: 'power2.out', duration: 0.35 }, 0);
+            tlSplit.to(title, { y: -70, opacity: 0, ease: 'power1.in', duration: 0.35 }, 0.4);
+            tlSplit.to(extraCard, { y: 100, opacity: 0, ease: 'power1.in', duration: 0.35 }, 0.4);
+            tlSplit.to(leftMatrix, { top: 0, bottom: 'auto', left: 0, width: '50%', height: '100%', ease: 'power2.inOut', duration: 0.6 }, 0.35);
+            tlSplit.to(rightPanel, { top: 0, bottom: 'auto', left: '50%', right: 0, width: '50%', height: '100%', borderRadius: 0, backgroundColor: '#090909', borderLeft: '1px solid #282828', padding: '5rem 4rem', ease: 'power2.inOut', duration: 0.6 }, 0.35);
+            tlSplit.fromTo(content, { scale: 0.95 }, { scale: 1.15, ease: 'power2.inOut', duration: 0.6 }, 0.35);
+            tlSplit.from(badges, { y: 20, opacity: 0, stagger: 0.05, duration: 0.35, ease: 'power2.out' }, 0.6);
         }
 
-        // 3. Section 3: Fling Out (Left, Right, Down) & Extra Card Fills Lower Half Then Upward to Full Viewport
+        // 3. Chapter 03: Tri-Directional Fling Out + Upward Fill
         const flingSection = document.querySelector('.section-fling');
         if (flingSection) {
             const title = flingSection.querySelector('.col-main-title');
@@ -1235,73 +1565,78 @@
                 }
             });
 
-            // Phase 1: All elements fling off to the sides
-            // Title flings to the LEFT
-            tlFling.to(title, {
-                xPercent: -140,
-                opacity: 0,
-                ease: 'power2.in',
-                duration: 0.35
-            }, 0);
-
-            // Top right panel flings to the RIGHT
-            tlFling.to(topPanel, {
-                xPercent: 140,
-                opacity: 0,
-                ease: 'power2.in',
-                duration: 0.35
-            }, 0);
-
-            // Bottom media flings DOWN
-            tlFling.to(bottomMedia, {
-                yPercent: 140,
-                opacity: 0,
-                ease: 'power2.in',
-                duration: 0.35
-            }, 0);
-
-            // Phase 2: Extra card expands to fill the LOWER HALF first
-            tlFling.to(extraCard, {
-                bottom: 0,
-                left: 0,
-                right: 0,
-                width: '100%',
-                height: '50%',
-                borderRadius: 0,
-                borderStyle: 'solid',
-                borderColor: 'rgba(255, 255, 255, 0.1)',
-                backgroundColor: '#0c0c0c',
-                padding: '4rem 6rem',
-                ease: 'power2.inOut',
-                duration: 0.35
-            }, 0.3);
-
-            // Phase 3: Extra card then fills UPWARDS to cover the entire viewport
-            tlFling.to(extraCard, {
-                top: 0,
-                height: '100%',
-                backgroundColor: '#080808',
-                padding: '6rem 8rem',
-                ease: 'power2.inOut',
-                duration: 0.35
-            }, 0.65);
-
-            // Badges & description reveal
-            tlFling.from(extraDesc, {
-                y: 20,
-                opacity: 0,
-                duration: 0.3,
-                ease: 'power2.out'
-            }, 0.7);
-
-            tlFling.from(extraBadges, {
-                y: 20,
-                opacity: 0,
-                stagger: 0.05,
-                duration: 0.3,
-                ease: 'power2.out'
-            }, 0.75);
+            tlFling.to(title, { xPercent: -140, opacity: 0, ease: 'power2.in', duration: 0.35 }, 0);
+            tlFling.to(topPanel, { xPercent: 140, opacity: 0, ease: 'power2.in', duration: 0.35 }, 0);
+            tlFling.to(bottomMedia, { yPercent: 140, opacity: 0, ease: 'power2.in', duration: 0.35 }, 0);
+            tlFling.to(extraCard, { bottom: 0, left: 0, right: 0, width: '100%', height: '50%', borderRadius: 0, borderStyle: 'solid', borderColor: 'rgba(255, 255, 255, 0.1)', backgroundColor: '#0c0c0c', padding: '4rem 6rem', ease: 'power2.inOut', duration: 0.35 }, 0.3);
+            tlFling.to(extraCard, { top: 0, height: '100%', backgroundColor: '#080808', padding: '6rem 8rem', ease: 'power2.inOut', duration: 0.35 }, 0.65);
+            tlFling.from(extraDesc, { y: 20, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0.7);
+            tlFling.from(extraBadges, { y: 20, opacity: 0, stagger: 0.05, duration: 0.3, ease: 'power2.out' }, 0.75);
         }
+
+        // 4. Chapter 04: Experience Timeline
+        const expSection = document.getElementById('section-experience');
+        if (expSection) {
+            const expCard = expSection.querySelector('.exp-detail-card');
+            const metrics = expSection.querySelectorAll('.metric-tile');
+            gsap.from(expCard, {
+                scrollTrigger: { trigger: expSection, start: 'top 80%', end: 'top 20%', scrub: 1 },
+                x: -60, opacity: 0, ease: 'power2.out'
+            });
+            gsap.from(metrics, {
+                scrollTrigger: { trigger: expSection, start: 'top 80%', end: 'top 20%', scrub: 1 },
+                x: 60, opacity: 0, stagger: 0.1, ease: 'power2.out'
+            });
+        }
+
+        // 5. Chapter 05: Projects Deck Timeline
+        const projSection = document.getElementById('section-projects');
+        if (projSection) {
+            const projCards = projSection.querySelectorAll('.proj-card');
+            gsap.from(projCards, {
+                scrollTrigger: { trigger: projSection, start: 'top 80%', end: 'top 30%', scrub: 1 },
+                y: 80, opacity: 0, stagger: 0.15, ease: 'power2.out'
+            });
+        }
+
+        // 6. Chapter 06: Design Frames Timeline
+        const designSection = document.getElementById('section-design');
+        if (designSection) {
+            const frames = designSection.querySelectorAll('.banner-frame, .logo-frame');
+            gsap.from(frames, {
+                scrollTrigger: { trigger: designSection, start: 'top 80%', end: 'top 30%', scrub: 1 },
+                scale: 0.9, opacity: 0, stagger: 0.15, ease: 'power2.out'
+            });
+        }
+
+        // Lightbox Functions
+        const modal = document.getElementById('lightboxModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSub = document.getElementById('modalSub');
+        const modalType = document.getElementById('modalType');
+        const modalHeading = document.getElementById('modalHeading');
+        const modalDim = document.getElementById('modalDim');
+
+        function openLightbox(title, type, dim, mainText, subText) {
+            modalTitle.textContent = mainText;
+            modalSub.textContent = subText;
+            modalType.textContent = type;
+            modalHeading.textContent = title;
+            modalDim.textContent = dim;
+            modal.classList.add('active');
+        }
+
+        function closeLightboxDirect() {
+            modal.classList.remove('active');
+        }
+
+        function closeLightbox(e) {
+            if (e.target === modal) modal.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightboxDirect();
+        });
     </script>
 </body>
 </html>
