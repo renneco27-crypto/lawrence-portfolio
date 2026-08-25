@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawrence Manzo Cortes | Developer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        /* Base Reset & Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            min-height: 100%;
+            background-color: #050505; /* Deep black */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- Global Swiss Minimalist Navbar --- */
+        .swiss-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2.5rem;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #1a1a1a;
+            box-sizing: border-box;
+        }
+
+        .nav-logo {
+            font-family: "Courier New", monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo .tag {
+            color: #e63946;
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888888;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-resume {
+            font-family: "Courier New", monospace;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: #161616;
+            border: 1px solid #333;
+            padding: 6px 14px;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-resume:hover {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+        }
+
+        .btn-github {
+            color: #aaaaaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 2px;
+            border: 1px solid #222;
+            background: #111;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-github:hover {
+            color: #ffffff;
+            border-color: #555;
+            background: #1a1a1a;
+        }
+
+        .btn-github svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .swiss-footer {
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid #1a1a1a;
+            background: #050505;
+            padding: 3rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            color: #666666;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-sizing: border-box;
+        }
+
+        .swiss-footer a {
+            color: #888888;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .swiss-footer a:hover {
+            color: #ffffff;
+        }
+
+        /* Canvas Background */
+        #node-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Hero Content (Fixed) */
+        .content-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            pointer-events: none; /* Allows cursor interaction with canvas */
+            background: transparent;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #888888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        /* Inline Terminal Blinker */
+        .terminal-line {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.1rem;
+            color: #cccccc;
+            background: transparent;
+            padding: 10px 15px;
+            border-left: 2px solid #333;
+        }
+
+        .blinker {
+            display: inline-block;
+            width: 10px;
+            height: 1.1em;
+            background-color: #ffffff;
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            .terminal-line {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scrolling Container */
+        .scrolling-content {
+            position: relative;
+            z-index: 10;
+            margin-top: 100vh;
+        }
+
+        /* --- Pixel Transition --- */
+        .pixel-transition {
+            height: 400px;
+            width: 100%;
+            position: relative;
+            margin-bottom: -1px;
+        }
+
+        .pixel-block {
+            position: absolute;
+            background-color: #ffffff;
+            opacity: 0;
+            box-sizing: border-box;
+        }
+
+        .pixel-text {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            color: #050505;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* --- Mistral-style Sticky Scroll Sections --- */
+        .mistral-section {
+            position: relative;
+            width: 100%;
+            height: 220vh;
+            background-color: #050505;
+        }
+
+        .sticky-viewport {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3.5rem 4.5rem;
+            box-sizing: border-box;
+            background-color: #050505;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .section-top-row {
+            display: flex;
+            width: 100%;
+            height: 52%;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .col-main-title {
+            width: 66%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            will-change: transform, opacity;
+        }
+
+        .col-main-title .section-tag {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e63946;
+            margin-bottom: 0.75rem;
+        }
+
+        .col-main-title h2 {
+            font-size: 4.8rem;
+            line-height: 0.92;
+            letter-spacing: -0.05em;
+            color: #ececec;
+            margin: 0;
+        }
+
+        .col-top-anchor {
+            width: 34%;
+        }
+
+        .col-top-panel {
+            width: 34%;
+            height: 100%;
+            display: flex;
+            will-change: width;
+        }
+
+        /* Expanding Panel */
+        .expanding-panel-inner {
+            position: absolute;
+            top: 3.5rem;
+            right: 4.5rem;
+            width: calc(34% - 1rem);
+            height: calc(52% - 1rem);
+            background-color: #121212;
+            border: 1px solid #282828;
+            border-radius: 4px;
+            padding: 2.5rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 15;
+            overflow: hidden;
+            will-change: top, left, right, bottom, width, height, background-color, border-color, border-radius;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Section Push specific in-flow panel positioning */
+        .section-push .expanding-panel-inner {
+            position: relative;
+            top: auto;
+            right: auto;
+            left: auto;
+            bottom: auto;
+            width: 100%;
+            height: 100%;
+            will-change: padding, background-color, border-color, border-radius;
+        }
+
+        .panel-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform-origin: center;
+            will-change: transform;
+            max-width: 700px;
+        }
+
+        .panel-kicker {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f4a261;
+            margin-bottom: 1rem;
+        }
+
+        .panel-content p {
+            font-size: 1.45rem;
+            line-height: 1.45;
+            color: #d1d1d1;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .stack-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stack-list span {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: #202020;
+            border: 1px solid #333;
+            padding: 6px 12px;
+            border-radius: 2px;
+        }
+
+        /* Bottom Row */
+        .section-bottom-row {
+            display: flex;
+            width: 100%;
+            height: 42%;
+            gap: 2rem;
+            will-change: transform, opacity;
+        }
+
+        .col-bottom-media {
+            width: 66%;
+            height: 100%;
+        }
+
+        .color-matrix {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .block {
+            width: 100%;
+            height: 100%;
+            border-radius: 2px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .block:hover {
+            transform: scale(0.98);
+            filter: brightness(1.15);
+        }
+
+        .b-red { background-color: #e63946; }
+        .b-orange { background-color: #f4a261; }
+        .b-darkred { background-color: #9b2226; }
+
+        .col-bottom-extra {
+            width: 34%;
+            height: 100%;
+            border: 1px dashed #282828;
+            border-radius: 4px;
+            padding: 2rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .col-bottom-extra .extra-header {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            color: #777;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .col-bottom-extra .extra-text {
+            font-size: 1.15rem;
+            color: #aaa;
+            font-weight: 300;
+        }
+
+        .col-bottom-extra .extra-arrow {
+            font-size: 1.8rem;
+            color: #ffffff;
+            align-self: flex-end;
+        }
+
+        /* Split Section Custom Styling */
+        .section-split .split-left-matrix {
+            position: absolute;
+            bottom: 3.5rem;
+            left: 4.5rem;
+            width: 66%;
+            height: calc(42% - 1rem);
+            z-index: 12;
+            overflow: hidden;
+            will-change: top, left, bottom, right, width, height;
+        }
+
+        .section-split .split-left-matrix .color-matrix {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        /* Section 3 Fling & Extra Card Upward Full Fill */
+        .section-fling .expanding-extra-card {
+            position: absolute;
+            bottom: 3.5rem;
+            right: 4.5rem;
+            width: calc(34% - 1rem);
+            height: calc(42% - 1rem);
+            border: 1px dashed #333;
+            border-radius: 4px;
+            padding: 2.5rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #0e0e0e;
+            z-index: 15;
+            overflow: hidden;
+            will-change: top, left, right, bottom, width, height, background-color, border-color, border-radius;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-fling .expanding-extra-card .extra-header {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            color: #e63946;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-fling .expanding-extra-card .extra-text {
+            font-size: 2.2rem;
+            color: #ffffff;
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .section-fling .expanding-extra-card .extra-desc {
+            font-size: 1.35rem;
+            line-height: 1.45;
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            max-width: 700px;
+        }
+
+        .section-fling .expanding-extra-card .extra-arrow {
+            font-size: 2rem;
+            color: #f4a261;
+            align-self: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        /* Return Hero Section */
+        .return-hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 120vh;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .return-hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        @media (max-width: 900px) {
+            .sticky-viewport {
+                padding: 2rem 1.5rem;
+            }
+            .section-top-row {
+                flex-direction: column;
+                height: auto;
+            }
+            .col-main-title {
+                width: 100%;
+            }
+            .col-main-title h2 {
+                font-size: 2.8rem;
+            }
+            .expanding-panel-inner {
+                position: relative;
+                top: auto;
+                right: auto;
+                width: 100%;
+                height: auto;
+                margin-top: 1rem;
+            }
+            .section-split .split-left-matrix {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                width: 100%;
+                height: 200px;
+                margin-top: 1rem;
+            }
+            .section-bottom-row {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Swiss Minimalist Navbar -->
+    <nav class="swiss-nav">
+        <a href="index.html" class="nav-logo">LC<span>.</span>DEV <span class="tag">// 2026</span></a>
+        <ul class="nav-links">
+            <li><a href="about.html#about">About</a></li>
+            <li><a href="about.html#developer">Developer</a></li>
+            <li><a href="about.html#skills">Skills</a></li>
+            <li><a href="about.html#experience">Experience</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="design.html">Design</a></li>
+            <li><a href="about.html#certifications">Certifications</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="about.html#contact" class="btn-resume">Resume PDF ↘</a>
+            <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener" class="btn-github" aria-label="GitHub Profile">
+                <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.02 3.26 9.28 7.79 10.78.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.17.69-3.84-1.36-3.84-1.36-.52-1.31-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.39-1.25.71-1.54-2.53-.29-5.19-1.27-5.19-5.63 0-1.24.44-2.26 1.18-3.06-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.34-5.21 5.62.41.36.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.21.66.79.55A10.53 10.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5Z"></path></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Node Animation Background -->
+    <canvas id="node-canvas"></canvas>
+
+    <!-- Main Content (Hero) -->
+    <header class="content-wrapper">
+        <h1>Lawrence Manzo Cortes</h1>
+        <div class="subtitle">BSIT Student & Developer</div>
+        
+        <div class="terminal-line">
+            > system.init("portfolio"); <span class="blinker"></span>
+        </div>
+    </header>
+
+    <!-- Scrolling Container -->
+    <main class="scrolling-content">
+        <!-- Pixel Transition -->
+        <div id="pixel-transition" class="pixel-transition">
+            <h2 class="pixel-text">LAWRENCE</h2>
+        </div>
+
+        <!-- Section 1: Mistral-style Push & Squish Sticky Scroll -->
+        <section class="mistral-section section-push" id="section-architecture">
+            <div class="sticky-viewport">
+                <!-- Top Row (expands height, pushes bottom row down) -->
+                <div class="section-top-row">
+                    <div class="col-main-title">
+                        <span class="section-tag">// ARCHITECTURE 01</span>
+                        <h2>Frontier Dev.</h2>
+                        <h2>In your hands.</h2>
+                    </div>
+                    <!-- Right Panel Column (expands width, pushes left column) -->
+                    <div class="col-top-panel">
+                        <div class="expanding-panel-inner">
+                            <div class="panel-content">
+                                <span class="panel-kicker">FULL-STACK MATRIX</span>
+                                <p>Building full-stack web applications to solve complex problems with stark efficiency.</p>
+                                <div class="stack-list">
+                                    <span>React</span>
+                                    <span>Next.js</span>
+                                    <span>Node</span>
+                                    <span>TypeScript</span>
+                                    <span>Tailwind</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row (squishes vertically and collapses) -->
+                <div class="section-bottom-row">
+                    <div class="col-bottom-media">
+                        <div class="color-matrix">
+                            <div class="block b-red"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-darkred"></div>
+                            <div class="block b-red"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-darkred"></div>
+                        </div>
+                    </div>
+                    <div class="col-bottom-extra">
+                        <span class="extra-header">STACK OVERVIEW</span>
+                        <div class="extra-text">Next-gen fullstack engineering</div>
+                        <div class="extra-arrow">↘</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Split Screen Sticky Scroll (BACKEND & SYSTEMS 02) -->
+        <section class="mistral-section section-split" id="section-backend">
+            <div class="sticky-viewport">
+                <!-- Top Row -->
+                <div class="section-top-row">
+                    <div class="col-main-title">
+                        <span class="section-tag">// BACKEND & SYSTEMS 02</span>
+                        <h2>Craft meets</h2>
+                        <h2>precision.</h2>
+                    </div>
+                    <div class="col-top-anchor"></div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="section-bottom-row">
+                    <div class="col-bottom-media"></div>
+                    <div class="col-bottom-extra">
+                        <span class="extra-header">DATABASE & ORM</span>
+                        <div class="extra-text">Scalable data infrastructure</div>
+                        <div class="extra-arrow">↘</div>
+                    </div>
+                </div>
+
+                <!-- Left Split Panel: Color Matrix (fills vertically) -->
+                <div class="split-left-matrix">
+                    <div class="color-matrix">
+                        <div class="block b-orange"></div>
+                        <div class="block b-red"></div>
+                        <div class="block b-darkred"></div>
+                        <div class="block b-orange"></div>
+                        <div class="block b-red"></div>
+                        <div class="block b-darkred"></div>
+                    </div>
+                </div>
+
+                <!-- Right Split Panel: Engineering Depth (fills downwards) -->
+                <div class="expanding-panel-inner">
+                    <div class="panel-content">
+                        <span class="panel-kicker">ENGINEERING DEPTH</span>
+                        <p>Architecting resilient backend systems and elegant cloud infrastructures designed for high concurrency.</p>
+                        <div class="stack-list">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>PostgreSQL</span>
+                            <span>Redis</span>
+                            <span>REST APIs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Fling Out & Upward Fill (CLOUD & DEVOPS 03) -->
+        <section class="mistral-section section-fling" id="section-cloud">
+            <div class="sticky-viewport">
+                <!-- Top Row -->
+                <div class="section-top-row">
+                    <div class="col-main-title">
+                        <span class="section-tag">// CLOUD & DEVOPS 03</span>
+                        <h2>Code built</h2>
+                        <h2>to scale.</h2>
+                    </div>
+                    <!-- Right Panel Column (Flings Right) -->
+                    <div class="col-top-panel">
+                        <div class="expanding-panel-inner">
+                            <div class="panel-content">
+                                <span class="panel-kicker">DISTRIBUTED ARCHITECTURE</span>
+                                <p>Developing microservices and distributed computing pipelines with modern cloud tooling and DevOps workflows.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="section-bottom-row">
+                    <!-- Bottom Left Matrix (Flings Down) -->
+                    <div class="col-bottom-media">
+                        <div class="color-matrix">
+                            <div class="block b-darkred"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-red"></div>
+                            <div class="block b-darkred"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-red"></div>
+                        </div>
+                    </div>
+                    <div class="col-bottom-extra-anchor" style="width: 34%;"></div>
+                </div>
+
+                <!-- Expanding Extra Card (Fills lower half first, then upwards to fill entire viewport) -->
+                <div class="expanding-extra-card">
+                    <span class="extra-header">// CLOUD & DEVOPS 03</span>
+                    <div class="extra-text">PIPELINE & SCALE</div>
+                    <div class="extra-arrow">↘</div>
+                    <p class="extra-desc">Orchestrating microservices, distributed pipelines, and cloud native scaling with automated CI/CD.</p>
+                    <div class="stack-list">
+                        <span>TypeScript</span>
+                        <span>Go</span>
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                        <span>CI/CD</span>
+                        <span>AWS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Return to Hero Canvas Space -->
+        <section class="return-hero-section">
+            <div id="reverse-pixel-transition" class="pixel-transition reverse-pixel-transition">
+                <h2 class="pixel-text">LAWRENCE</h2>
+            </div>
+        </section>
+
+        <!-- Swiss Architectural Global Footer -->
+        <footer class="swiss-footer">
+            <div>LC.DEV // ORMOC CITY, PH</div>
+            <div>
+                <a href="about.html">ABOUT</a>
+                <a href="projects.html">PROJECTS</a>
+                <a href="design.html">DESIGN</a>
+                <a href="about.html#contact">CONTACT</a>
+                <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener">GITHUB ↗</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Animation Script -->
+    <script>
+        const canvas = document.getElementById('node-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        const connectionDistance = 130;
+        const particleCount = 80;
+
+        // Mouse interaction
+        let mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class NodeParticle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.6; // Speed
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = 1.5;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                ctx.fill();
+            }
+        }
+
+        // Initialize particles
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new NodeParticle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                // Connect particles to each other
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance / connectionDistance})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect particles to mouse
+                if (mouse.x != null && mouse.y != null) {
+                    const dxMouse = particles[i].x - mouse.x;
+                    const dyMouse = particles[i].y - mouse.y;
+                    const distanceMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+                    
+                    if (distanceMouse < connectionDistance + 20) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distanceMouse / (connectionDistance + 20)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+
+        // --- Pixel Transitions ---
+        function initPixelTransition(containerId, isReverse = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const cols = 24;
+            const rows = 16;
+            const blocks = [];
+
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const block = document.createElement('div');
+                    block.classList.add('pixel-block');
+                    block.style.width = `calc(${100 / cols}% + 1px)`;
+                    block.style.height = `calc(${100 / rows}% + 1px)`;
+                    block.style.left = (col * (100 / cols)) + '%';
+                    block.style.top = (row * (100 / rows)) + '%';
+
+                    const distFromCenter = Math.abs((cols / 2) - col);
+                    const distFromBottom = isReverse ? row : (rows - 1) - row;
+
+                    let threshold = (distFromBottom / rows) * 0.5;
+                    threshold += (distFromCenter / (cols / 2)) * 0.25;
+                    threshold += (Math.random() * 0.1) - 0.03;
+                    threshold = Math.min(threshold, 0.92);
+                    threshold = Math.max(threshold, 0);
+
+                    container.appendChild(block);
+                    blocks.push({ element: block, threshold: threshold });
+                }
+            }
+
+            function update() {
+                const rect = container.getBoundingClientRect();
+                const startPoint = window.innerHeight;
+                const endPoint = window.innerHeight * 0.05;
+                let progress = (startPoint - rect.top) / (startPoint - endPoint);
+                progress = Math.max(0, Math.min(1, progress));
+
+                blocks.forEach(block => {
+                    block.element.style.opacity = progress > block.threshold ? '1' : '0';
+                });
+            }
+
+            window.addEventListener('scroll', update);
+            update();
+        }
+
+        initPixelTransition('pixel-transition', false);
+        initPixelTransition('reverse-pixel-transition', true);
+
+        // --- GSAP ScrollTrigger Mistral-style Animation ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Push & Squish mistral sections (Section 1: Architecture 01)
+        document.querySelectorAll('.mistral-section.section-push').forEach((section) => {
+            const viewport = section.querySelector('.sticky-viewport');
+            const topRow = section.querySelector('.section-top-row');
+            const bottomRow = section.querySelector('.section-bottom-row');
+            const mainTitle = section.querySelector('.col-main-title');
+            const topPanel = section.querySelector('.col-top-panel');
+            const bottomMedia = section.querySelector('.col-bottom-media');
+            const bottomExtra = section.querySelector('.col-bottom-extra');
+            const panelInner = section.querySelector('.expanding-panel-inner');
+            const content = section.querySelector('.panel-content');
+            const badges = section.querySelectorAll('.stack-list span');
+
+            const tlPush = gsap.timeline({
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // 1. Top row expands height to 100% and closes gap, pushing bottom row downwards
+            tlPush.to(topRow, {
+                height: '100%',
+                gap: '0rem',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 2. Bottom row squishes down in height to 0% and collapses
+            tlPush.to(bottomRow, {
+                height: '0%',
+                marginTop: '0rem',
+                opacity: 0,
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 3. Right panel column expands width from 34% to 100%, physically pushing left elements
+            tlPush.to(topPanel, {
+                width: '100%',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 4. Left title goes UPWARD (y: -120) and collapses width to 0%
+            tlPush.to(mainTitle, {
+                width: '0%',
+                opacity: 0,
+                y: -120,
+                x: 0,
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 5. Bottom media matrix goes DOWNWARD (yPercent: 80) and collapses width
+            tlPush.to(bottomMedia, {
+                width: '0%',
+                yPercent: 80,
+                opacity: 0,
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 6. Bottom extra card goes to the RIGHT (xPercent: 120)
+            if (bottomExtra) {
+                tlPush.to(bottomExtra, {
+                    xPercent: 120,
+                    opacity: 0,
+                    ease: 'power2.inOut',
+                    duration: 1
+                }, 0);
+            }
+
+            // 7. Sticky viewport padding transitions to 0 so expanded panel touches all edges
+            tlPush.to(viewport, {
+                padding: '0rem',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 8. Panel inner styling expands to full viewport sleek view
+            tlPush.to(panelInner, {
+                borderRadius: 0,
+                backgroundColor: '#090909',
+                borderColor: 'rgba(255, 255, 255, 0.08)',
+                padding: '6rem 8rem',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 9. Panel content scales up and centers
+            tlPush.fromTo(content, {
+                scale: 0.95
+            }, {
+                scale: 1.25,
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 10. Badges stagger in
+            tlPush.from(badges, {
+                y: 20,
+                opacity: 0,
+                stagger: 0.05,
+                duration: 0.5,
+                ease: 'power2.out'
+            }, 0.25);
+        });
+
+        // 2. Section 2: Split Screen Animation (Left-to-Right title, Left Matrix fills vertically, Right Panel fills downwards into 50/50 split)
+        const splitSection = document.querySelector('.section-split');
+        if (splitSection) {
+            const title = splitSection.querySelector('.col-main-title');
+            const extraCard = splitSection.querySelector('.col-bottom-extra');
+            const leftMatrix = splitSection.querySelector('.split-left-matrix');
+            const rightPanel = splitSection.querySelector('.expanding-panel-inner');
+            const content = splitSection.querySelector('.panel-content');
+            const badges = splitSection.querySelectorAll('.stack-list span');
+
+            const tlSplit = gsap.timeline({
+                scrollTrigger: {
+                    trigger: splitSection,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // Phase 1: Title enters from left end of screen to original position (left to right)
+            tlSplit.fromTo(title, {
+                x: -window.innerWidth * 0.7,
+                opacity: 0
+            }, {
+                x: 0,
+                opacity: 1,
+                ease: 'power2.out',
+                duration: 0.35
+            }, 0);
+
+            // Phase 2: Title fades up, extra card drops down
+            tlSplit.to(title, {
+                y: -70,
+                opacity: 0,
+                ease: 'power1.in',
+                duration: 0.35
+            }, 0.4);
+
+            tlSplit.to(extraCard, {
+                y: 100,
+                opacity: 0,
+                ease: 'power1.in',
+                duration: 0.35
+            }, 0.4);
+
+            // Phase 3: Left color matrix fills vertically into 50% width & 100% height (left half)
+            tlSplit.to(leftMatrix, {
+                top: 0,
+                bottom: 'auto',
+                left: 0,
+                width: '50%',
+                height: '100%',
+                ease: 'power2.inOut',
+                duration: 0.6
+            }, 0.35);
+
+            // Phase 4: Right panel fills downwards into 50% width & 100% height (right half)
+            tlSplit.to(rightPanel, {
+                top: 0,
+                bottom: 'auto',
+                left: '50%',
+                right: 0,
+                width: '50%',
+                height: '100%',
+                borderRadius: 0,
+                backgroundColor: '#090909',
+                borderLeft: '1px solid #282828',
+                padding: '5rem 4rem',
+                ease: 'power2.inOut',
+                duration: 0.6
+            }, 0.35);
+
+            // Content scales and centers in the right half
+            tlSplit.fromTo(content, {
+                scale: 0.95
+            }, {
+                scale: 1.15,
+                ease: 'power2.inOut',
+                duration: 0.6
+            }, 0.35);
+
+            // Badges reveal with stagger
+            tlSplit.from(badges, {
+                y: 20,
+                opacity: 0,
+                stagger: 0.05,
+                duration: 0.35,
+                ease: 'power2.out'
+            }, 0.6);
+        }
+
+        // 3. Section 3: Fling Out (Left, Right, Down) & Extra Card Fills Lower Half Then Upward to Full Viewport
+        const flingSection = document.querySelector('.section-fling');
+        if (flingSection) {
+            const title = flingSection.querySelector('.col-main-title');
+            const topPanel = flingSection.querySelector('.col-top-panel');
+            const bottomMedia = flingSection.querySelector('.col-bottom-media');
+            const extraCard = flingSection.querySelector('.expanding-extra-card');
+            const extraDesc = flingSection.querySelector('.extra-desc');
+            const extraBadges = flingSection.querySelectorAll('.stack-list span');
+
+            const tlFling = gsap.timeline({
+                scrollTrigger: {
+                    trigger: flingSection,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // Phase 1: All elements fling off to the sides
+            // Title flings to the LEFT
+            tlFling.to(title, {
+                xPercent: -140,
+                opacity: 0,
+                ease: 'power2.in',
+                duration: 0.35
+            }, 0);
+
+            // Top right panel flings to the RIGHT
+            tlFling.to(topPanel, {
+                xPercent: 140,
+                opacity: 0,
+                ease: 'power2.in',
+                duration: 0.35
+            }, 0);
+
+            // Bottom media flings DOWN
+            tlFling.to(bottomMedia, {
+                yPercent: 140,
+                opacity: 0,
+                ease: 'power2.in',
+                duration: 0.35
+            }, 0);
+
+            // Phase 2: Extra card expands to fill the LOWER HALF first
+            tlFling.to(extraCard, {
+                bottom: 0,
+                left: 0,
+                right: 0,
+                width: '100%',
+                height: '50%',
+                borderRadius: 0,
+                borderStyle: 'solid',
+                borderColor: 'rgba(255, 255, 255, 0.1)',
+                backgroundColor: '#0c0c0c',
+                padding: '4rem 6rem',
+                ease: 'power2.inOut',
+                duration: 0.35
+            }, 0.3);
+
+            // Phase 3: Extra card then fills UPWARDS to cover the entire viewport
+            tlFling.to(extraCard, {
+                top: 0,
+                height: '100%',
+                backgroundColor: '#080808',
+                padding: '6rem 8rem',
+                ease: 'power2.inOut',
+                duration: 0.35
+            }, 0.65);
+
+            // Badges & description reveal
+            tlFling.from(extraDesc, {
+                y: 20,
+                opacity: 0,
+                duration: 0.3,
+                ease: 'power2.out'
+            }, 0.7);
+
+            tlFling.from(extraBadges, {
+                y: 20,
+                opacity: 0,
+                stagger: 0.05,
+                duration: 0.3,
+                ease: 'power2.out'
+            }, 0.75);
+        }
+    </script>
+</body>
+</html>

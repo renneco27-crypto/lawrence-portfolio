@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand & Graphic Design | Lawrence Manzo Cortes</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            min-height: 100%;
+            background-color: #050505;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- Global Swiss Minimalist Navbar --- */
+        .swiss-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2.5rem;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #1a1a1a;
+            box-sizing: border-box;
+        }
+
+        .nav-logo {
+            font-family: "Courier New", monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo .tag {
+            color: #e63946;
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888888;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-resume {
+            font-family: "Courier New", monospace;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: #161616;
+            border: 1px solid #333;
+            padding: 6px 14px;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-resume:hover {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+        }
+
+        .btn-github {
+            color: #aaaaaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 2px;
+            border: 1px solid #222;
+            background: #111;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-github:hover {
+            color: #ffffff;
+            border-color: #555;
+            background: #1a1a1a;
+        }
+
+        .btn-github svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Canvas Background */
+        #node-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Page Layout */
+        .page-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 100px 2.5rem 60px;
+        }
+
+        /* Header Intro */
+        .page-header {
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .page-tag {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #f4a261;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .page-title {
+            font-size: 3.8rem;
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: #888888;
+            font-weight: 300;
+            max-width: 650px;
+            line-height: 1.5;
+        }
+
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: "Courier New", monospace;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #888;
+            background: #0d0d0d;
+            border: 1px solid #222;
+            padding: 8px 18px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: #ffffff;
+            border-color: #555;
+            background: #181818;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-item {
+            background: #0c0c0c;
+            border: 1px solid #1f1f1f;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-item:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .gallery-item.wide-banner {
+            grid-column: span 2;
+        }
+
+        .media-preview {
+            width: 100%;
+            height: 320px;
+            background: #121212;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery-item.wide-banner .media-preview {
+            height: 380px;
+        }
+
+        .banner-mockup {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .mockup-bg-1 {
+            background: linear-gradient(135deg, #1f0808 0%, #3a0e0e 50%, #080808 100%);
+        }
+
+        .mockup-bg-2 {
+            background: linear-gradient(135deg, #0b1c2b 0%, #07111b 50%, #03080c 100%);
+        }
+
+        .mockup-bg-3 {
+            background: linear-gradient(135deg, #1e130c 0%, #2f1d11 50%, #0e0a07 100%);
+        }
+
+        .mockup-bg-4 {
+            background: linear-gradient(135deg, #141414 0%, #222222 50%, #0a0a0a 100%);
+        }
+
+        .mockup-title {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            text-align: center;
+            padding: 0 2rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .mockup-sub {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #f4a261;
+            margin-top: 0.5rem;
+        }
+
+        .logo-symbol {
+            font-size: 4rem;
+            font-weight: 200;
+            letter-spacing: -3px;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            width: 110px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .item-info {
+            padding: 1.75rem 2rem;
+            border-top: 1px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-type {
+            font-family: "Courier New", monospace;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e63946;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        .item-dim {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(16px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            background: #0f0f0f;
+            border: 1px solid #282828;
+            border-radius: 4px;
+            max-width: 960px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .lightbox-preview {
+            width: 100%;
+            height: 480px;
+            background: #141414;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .lightbox-details {
+            padding: 2rem 2.5rem;
+            border-top: 1px solid #1f1f1f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #444;
+            color: #ffffff;
+            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: #ffffff;
+            color: #050505;
+        }
+
+        /* Footer */
+        .swiss-footer {
+            border-top: 1px solid #1a1a1a;
+            background: #050505;
+            padding: 3rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            color: #666666;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .swiss-footer a {
+            color: #888888;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .swiss-footer a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-item.wide-banner {
+                grid-column: span 1;
+            }
+            .page-title {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Swiss Minimalist Navbar -->
+    <nav class="swiss-nav">
+        <a href="index.html" class="nav-logo">LC<span>.</span>DEV <span class="tag">// 2026</span></a>
+        <ul class="nav-links">
+            <li><a href="about.html#about">About</a></li>
+            <li><a href="about.html#developer">Developer</a></li>
+            <li><a href="about.html#skills">Skills</a></li>
+            <li><a href="about.html#experience">Experience</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="design.html" class="active">Design</a></li>
+            <li><a href="about.html#certifications">Certifications</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="about.html#contact" class="btn-resume">Resume PDF ↘</a>
+            <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener" class="btn-github" aria-label="GitHub Profile">
+                <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.02 3.26 9.28 7.79 10.78.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.17.69-3.84-1.36-3.84-1.36-.52-1.31-1.27-1.66-1.27-1.66-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.39-1.25.71-1.54-2.53-.29-5.19-1.27-5.19-5.63 0-1.24.44-2.26 1.18-3.06-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.34-5.21 5.62.41.36.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.21.66.79.55A10.53 10.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5Z"></path></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Node Animation Background -->
+    <canvas id="node-canvas"></canvas>
+
+    <main class="page-container">
+        <!-- Page Header -->
+        <header class="page-header">
+            <span class="page-tag">// 03 BRAND IDENTITY & VISUAL DESIGN</span>
+            <h1 class="page-title">Graphic & Brand Showcase</h1>
+            <p class="page-subtitle">Custom Facebook page banners, geometric vector logotypes, typography systems, and high-impact digital branding.</p>
+        </header>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">ALL ASSETS</button>
+            <button class="filter-btn" data-filter="banner">FB BANNERS</button>
+            <button class="filter-btn" data-filter="logo">PAGE LOGOS</button>
+            <button class="filter-btn" data-filter="brand">BRAND IDENTITY</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <section class="gallery-grid">
+            <!-- Item 1: Wide Banner -->
+            <div class="gallery-item wide-banner" data-category="banner" onclick="openLightbox('CORTES // Developer & Brand Studio', 'FACEBOOK PAGE HEADER BANNER', '820 × 312 PX', 'mockup-bg-1', 'CORTES STUDIO', 'ENGINEERING × VISUAL IDENTITY')">
+                <div class="media-preview">
+                    <div class="banner-mockup mockup-bg-1">
+                        <div class="mockup-title">CORTES // STUDIO</div>
+                        <div class="mockup-sub">FULL-STACK DEV & BRAND IDENTITY</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div>
+                        <div class="item-type">FB PAGE BANNER</div>
+                        <h3 class="item-title">CORTES Developer Studio Banner</h3>
+                    </div>
+                    <div class="item-dim">820 × 312 PX</div>
+                </div>
+            </div>
+
+            <!-- Item 2: Geometric Logo -->
+            <div class="gallery-item" data-category="logo" onclick="openLightbox('LC Monogram Vector Logotype', 'PAGE & AVATAR LOGO', '512 × 512 PX', 'mockup-bg-4', 'LC.', 'MINIMALIST MONOGRAM')">
+                <div class="media-preview">
+                    <div class="banner-mockup mockup-bg-4">
+                        <div class="logo-symbol">LC.</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div>
+                        <div class="item-type">PAGE LOGO</div>
+                        <h3 class="item-title">LC Monogram Vector Logo</h3>
+                    </div>
+                    <div class="item-dim">512 × 512 PX</div>
+                </div>
+            </div>
+
+            <!-- Item 3: Page Logo -->
+            <div class="gallery-item" data-category="logo" onclick="openLightbox('FlashHub Digital Network Logo', 'PAGE & APP LOGO', '512 × 512 PX', 'mockup-bg-2', '⚡', 'MODERN ACCENT LOGO')">
+                <div class="media-preview">
+                    <div class="banner-mockup mockup-bg-2">
+                        <div class="logo-symbol">⚡</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div>
+                        <div class="item-type">BRAND LOGO</div>
+                        <h3 class="item-title">FlashHub Network Emblem</h3>
+                    </div>
+                    <div class="item-dim">512 × 512 PX</div>
+                </div>
+            </div>
+
+            <!-- Item 4: Wide Banner -->
+            <div class="gallery-item wide-banner" data-category="banner" onclick="openLightbox('Modern Tech Hub Community Banner', 'FB COMMUNITY HEADER', '820 × 312 PX', 'mockup-bg-3', 'NEXT-GEN TECH', 'ORMOC CITY DEVELOPER COMMUNITY')">
+                <div class="media-preview">
+                    <div class="banner-mockup mockup-bg-3">
+                        <div class="mockup-title">NEXT-GEN DEV COMMUNITY</div>
+                        <div class="mockup-sub">ORMOC CITY × PHILIPPINES</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div>
+                        <div class="item-type">COMMUNITY BANNER</div>
+                        <h3 class="item-title">Developer Community Facebook Header</h3>
+                    </div>
+                    <div class="item-dim">820 × 312 PX</div>
+                </div>
+            </div>
+
+            <!-- Item 5: Brand Identity -->
+            <div class="gallery-item" data-category="brand" onclick="openLightbox('Swiss Brutalist Typography Poster', 'EDITORIAL BRANDING', '1080 × 1350 PX', 'mockup-bg-1', 'SWISS GRID', 'PRECISION IN CODE & TYPE')">
+                <div class="media-preview">
+                    <div class="banner-mockup mockup-bg-1">
+                        <div class="mockup-title" style="font-size: 1.6rem;">SWISS GRID // 01</div>
+                        <div class="mockup-sub">HARSH BORDERS & MONO TYPE</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div>
+                        <div class="item-type">BRAND ASSET</div>
+                        <h3 class="item-title">Swiss Editorial Typography System</h3>
+                    </div>
+                    <div class="item-dim">1080 × 1350 PX</div>
+                </div>
+            </div>
+
+            <!-- Item 6: Brand Identity -->
+            <div class="gallery-item" data-category="brand" onclick="openLightbox('Minimalist Dark Mode UI Kit', 'DESIGN SYSTEM', '1920 × 1080 PX', 'mockup-bg-2', 'UI SYSTEM', 'HIGH CONTRAST INTERACTION')">
+                <div class="media-preview">
+                    <div class="banner-mockup mockup-bg-2">
+                        <div class="mockup-title" style="font-size: 1.6rem;">VOID DARK UI</div>
+                        <div class="mockup-sub">DESIGN SYSTEM COMPONENT KIT</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div>
+                        <div class="item-type">UI/UX ASSET</div>
+                        <h3 class="item-title">Void Dark Mode Design System</h3>
+                    </div>
+                    <div class="item-dim">1920 × 1080 PX</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeLightboxDirect()">✕</button>
+            <div class="lightbox-preview" id="lightboxPreview">
+                <div class="banner-mockup" id="modalMockup">
+                    <div class="mockup-title" id="modalTitle"></div>
+                    <div class="mockup-sub" id="modalSub"></div>
+                </div>
+            </div>
+            <div class="lightbox-details">
+                <div>
+                    <div class="item-type" id="modalType"></div>
+                    <h3 class="item-title" id="modalHeading" style="font-size: 1.5rem;"></h3>
+                </div>
+                <div class="item-dim" id="modalDim"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swiss Architectural Global Footer -->
+    <footer class="swiss-footer">
+        <div>LC.DEV // ORMOC CITY, PH</div>
+        <div>
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="projects.html">PROJECTS</a>
+            <a href="about.html#contact">CONTACT</a>
+            <a href="https://github.com/renneco27-crypto" target="_blank" rel="noopener">GITHUB ↗</a>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Lightbox functionality
+        const modal = document.getElementById('lightboxModal');
+        const modalMockup = document.getElementById('modalMockup');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSub = document.getElementById('modalSub');
+        const modalType = document.getElementById('modalType');
+        const modalHeading = document.getElementById('modalHeading');
+        const modalDim = document.getElementById('modalDim');
+
+        function openLightbox(title, type, dim, bgClass, mainText, subText) {
+            modalMockup.className = 'banner-mockup ' + bgClass;
+            modalTitle.textContent = mainText;
+            modalSub.textContent = subText;
+            modalType.textContent = type;
+            modalHeading.textContent = title;
+            modalDim.textContent = dim;
+            modal.classList.add('active');
+        }
+
+        function closeLightboxDirect() {
+            modal.classList.remove('active');
+        }
+
+        function closeLightbox(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightboxDirect();
+        });
+
+        // Node Canvas Animation
+        const canvas = document.getElementById('node-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const connectionDistance = 130;
+        const particleCount = 60;
+        let mouse = { x: null, y: null };
+
+        window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = 1.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+        function loop() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.8 * (1 - dist / connectionDistance)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+                if (mouse.x != null && mouse.y != null) {
+                    const dxm = particles[i].x - mouse.x;
+                    const dym = particles[i].y - mouse.y;
+                    const distm = Math.sqrt(dxm * dxm + dym * dym);
+                    if (distm < connectionDistance + 20) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distm / (connectionDistance + 20)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+</html>
