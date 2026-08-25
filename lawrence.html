@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawrence Manzo Cortes | Developer</title>
+    <style>
+        /* Base Reset & Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            min-height: 100%;
+            background-color: #ffffff; /* White background for hero sky */
+            color: #111111;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Canvas Background */
+        #node-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Hero Content (Fixed) */
+        .content-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            pointer-events: none; /* Allows cursor interaction with canvas */
+            background: transparent;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+            color: #111111;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #666666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        /* Inline Terminal Blinker */
+        .terminal-line {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.1rem;
+            color: #222222;
+            background: rgba(0, 0, 0, 0.04);
+            padding: 10px 15px;
+            border-left: 2px solid #111111;
+        }
+
+        .blinker {
+            display: inline-block;
+            width: 10px;
+            height: 1.1em;
+            background-color: #111111;
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            .terminal-line {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scrolling Container */
+        .scrolling-content {
+            position: relative;
+            z-index: 10;
+            margin-top: 100vh;
+        }
+
+        /* --- Editorial Section Styles --- */
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            background-color: #050505;
+            border-top: 1px solid #333;
+            position: relative;
+            z-index: 3;
+        }
+
+        .editorial-grid:first-of-type {
+            border-top: none;
+        }
+
+        .grid-cell {
+            padding: 5rem;
+            border-right: 1px solid #222;
+            border-bottom: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .text-heavy h2 {
+            font-size: 5rem;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            color: #ececec;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .info-panel {
+            background-color: #111;
+        }
+
+        .info-panel p {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            color: #aaa;
+            max-width: 400px;
+            margin-bottom: 2rem;
+        }
+
+        .stack-list {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        /* Brutalist Color Matrix */
+        .color-matrix {
+            grid-column: 1 / 2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 150px);
+        }
+
+        .block { width: 100%; height: 100%; }
+        .b-red { background-color: #e63946; }
+        .b-orange { background-color: #f4a261; }
+        .b-darkred { background-color: #9b2226; }
+
+        /* --- Mechanical Animations --- */
+        .reveal-slide {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease-out;
+        }
+
+        .reveal-slide.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .drop-in {
+            transform: translateY(-50px);
+            opacity: 0;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease-out;
+        }
+
+        .drop-in.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        /* --- Pixel Transition --- */
+        .pixel-transition {
+            height: 400px;
+            width: 100%;
+            position: relative;
+            margin-bottom: -1px;
+        }
+
+        .pixel-block {
+            position: absolute;
+            background-color: #050505;
+            opacity: 0;
+            box-sizing: border-box;
+        }
+
+        .pixel-text {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            color: #ffffff;
+            z-index: 20;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Node Animation Background -->
+    <canvas id="node-canvas"></canvas>
+
+    <!-- Main Content (Hero) -->
+    <header class="content-wrapper">
+        <h1>Lawrence Manzo Cortes</h1>
+        <div class="subtitle">BSIT Student & Developer</div>
+        
+        <div class="terminal-line">
+            > system.init("portfolio"); <span class="blinker"></span>
+        </div>
+    </header>
+
+    <!-- Scrolling Container -->
+    <main class="scrolling-content">
+        <!-- Pixel Transition -->
+        <div id="pixel-transition" class="pixel-transition">
+            <h2 class="pixel-text">LAWRENCE</h2>
+        </div>
+
+        <!-- Page 1: Editorial Grid -->
+        <section class="editorial-grid">
+        <div class="grid-cell text-heavy reveal-slide">
+            <h2>Frontier Dev.</h2>
+            <h2>In your hands.</h2>
+        </div>
+        <div class="grid-cell info-panel reveal-slide delay-1">
+            <p>Building full-stack web applications to solve complex problems with stark efficiency.</p>
+            <div class="stack-list">
+                <span>React</span> / <span>Next.js</span> / <span>Node</span>
+            </div>
+        </div>
+        <div class="color-matrix">
+            <div class="block b-red drop-in"></div>
+            <div class="block b-orange drop-in delay-1"></div>
+            <div class="block b-darkred drop-in delay-2"></div>
+            <div class="block b-red drop-in delay-3"></div>
+            <div class="block b-orange drop-in delay-1"></div>
+            <div class="block b-darkred drop-in delay-2"></div>
+        </div>
+    </section>
+
+    <!-- Page 2: Editorial Grid -->
+    <section class="editorial-grid">
+        <div class="grid-cell info-panel reveal-slide">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <div class="stack-list">
+                <span>Python</span> / <span>Django</span> / <span>PostgreSQL</span>
+            </div>
+        </div>
+        <div class="grid-cell text-heavy reveal-slide delay-1">
+            <h2>Craft meets</h2>
+            <h2>precision.</h2>
+        </div>
+        <div class="color-matrix">
+            <div class="block b-orange drop-in"></div>
+            <div class="block b-red drop-in delay-1"></div>
+            <div class="block b-darkred drop-in delay-2"></div>
+            <div class="block b-orange drop-in delay-3"></div>
+            <div class="block b-red drop-in delay-1"></div>
+            <div class="block b-darkred drop-in delay-2"></div>
+        </div>
+    </section>
+
+    <!-- Page 3: Editorial Grid -->
+    <section class="editorial-grid">
+        <div class="grid-cell text-heavy reveal-slide">
+            <h2>Code built</h2>
+            <h2>to scale.</h2>
+        </div>
+        <div class="grid-cell info-panel reveal-slide delay-1">
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <div class="stack-list">
+                <span>TypeScript</span> / <span>Go</span> / <span>Docker</span>
+            </div>
+        </div>
+        <div class="color-matrix">
+            <div class="block b-darkred drop-in"></div>
+            <div class="block b-orange drop-in delay-1"></div>
+            <div class="block b-red drop-in delay-2"></div>
+            <div class="block b-darkred drop-in delay-3"></div>
+            <div class="block b-orange drop-in delay-1"></div>
+            <div class="block b-red drop-in delay-2"></div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Animation Script -->
+    <script>
+        const canvas = document.getElementById('node-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        const connectionDistance = 130;
+        const particleCount = 80;
+
+        // Mouse interaction
+        let mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class NodeParticle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.6; // Speed
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = 1.5;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(20, 20, 20, 0.65)';
+                ctx.fill();
+            }
+        }
+
+        // Initialize particles
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new NodeParticle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                // Connect particles to each other
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(20, 20, 20, ${(1 - distance / connectionDistance) * 0.4})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect particles to mouse
+                if (mouse.x != null && mouse.y != null) {
+                    const dxMouse = particles[i].x - mouse.x;
+                    const dyMouse = particles[i].y - mouse.y;
+                    const distanceMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+                    
+                    if (distanceMouse < connectionDistance + 20) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(20, 20, 20, ${(1 - distanceMouse / (connectionDistance + 20)) * 0.6})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+
+        // --- Scroll Reveal Logic ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-slide, .drop-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Pixel Transition ---
+        const pixelContainer = document.getElementById('pixel-transition');
+        const pixelCols = 24;
+        const pixelRows = 16;
+        const pixelBlocks = [];
+
+        for (let row = 0; row < pixelRows; row++) {
+            for (let col = 0; col < pixelCols; col++) {
+                const block = document.createElement('div');
+                block.classList.add('pixel-block');
+                block.style.width = `calc(${100 / pixelCols}% + 1px)`;
+                block.style.height = `calc(${100 / pixelRows}% + 1px)`;
+                block.style.left = (col * (100 / pixelCols)) + '%';
+                block.style.top = (row * (100 / pixelRows)) + '%';
+
+                const distFromCenter = Math.abs((pixelCols / 2) - col);
+                const distFromBottom = (pixelRows - 1) - row;
+
+                let threshold = (distFromBottom / pixelRows) * 0.5;
+                threshold += (distFromCenter / (pixelCols / 2)) * 0.25;
+                threshold += (Math.random() * 0.1) - 0.03;
+                threshold = Math.min(threshold, 0.92);
+                threshold = Math.max(threshold, 0);
+
+                pixelContainer.appendChild(block);
+                pixelBlocks.push({ element: block, threshold: threshold });
+            }
+        }
+
+        function updatePixelTransition() {
+            const rect = pixelContainer.getBoundingClientRect();
+            const startPoint = window.innerHeight;
+            const endPoint = window.innerHeight * 0.05;
+            let progress = (startPoint - rect.top) / (startPoint - endPoint);
+            progress = Math.max(0, Math.min(1, progress));
+
+            pixelBlocks.forEach(block => {
+                block.element.style.opacity = progress > block.threshold ? '1' : '0';
+            });
+        }
+
+        window.addEventListener('scroll', updatePixelTransition);
+        updatePixelTransition();
+    </script>
+</body>
+</html>

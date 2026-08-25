@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Teeth Parallax</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- The 'Sky' (Fixed White Background) -->
+  <header class="fixed-sky">
+    <h1>Scroll Down</h1>
+    <p>Watch the pixel teeth consume this space...</p>
+  </header>
+
+  <!-- The scrolling element that eats the screen -->
+  <main class="pixel-monster">
+    
+    <!-- The dynamic transition zone where JS will build the blocks -->
+    <div id="pixel-transition" class="pixel-transition">
+      <h2 class="om-text">OM NOM NOM</h2>
+    </div>
+    
+    <!-- The solid rectangle body -->
+    <section class="solid-body">
+      <p>The pixels have completely covered the screen.</p>
+      <p>Keep scrolling, and this remains a solid dark rectangle.</p>
+    </section>
+    
+  </main>
+
+
+    <script>
+  const transitionContainer = document.getElementById('pixel-transition');
+  const columns = 24;
+  const rows = 16;
+  const blocks = [];
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+      const block = document.createElement('div');
+      block.classList.add('pixel-block');
+      
+      // Overshoot by 1px to kill sub-pixel gaps
+      block.style.width = `calc(${100 / columns}% + 1px)`;
+      block.style.height = `calc(${100 / rows}% + 1px)`;
+      block.style.left = (col * (100 / columns)) + '%';
+      block.style.top = (row * (100 / rows)) + '%';
+      
+      const distanceFromCenter = Math.abs((columns / 2) - col);
+      const distanceFromBottom = (rows - 1) - row;
+      
+      // Bottom-center appears first, top-edges last
+      // Lower weights = slower, more even fill
+      let threshold = (distanceFromBottom / rows) * 0.5;
+      threshold += (distanceFromCenter / (columns / 2)) * 0.25;
+      
+      // Mild jagged noise
+      threshold += (Math.random() * 0.1) - 0.03;
+      
+      // Clamp so nothing is impossible to reveal
+      threshold = Math.min(threshold, 0.92);
+      threshold = Math.max(threshold, 0);
+      
+      transitionContainer.appendChild(block);
+      blocks.push({ element: block, threshold: threshold });
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    const rect = transitionContainer.getBoundingClientRect();
+    const startPoint = window.innerHeight;
+    const endPoint = window.innerHeight * 0.05;
+    
+    let progress = (startPoint - rect.top) / (startPoint - endPoint);
+    progress = Math.max(0, Math.min(1, progress));
+
+    blocks.forEach(block => {
+      if (progress > block.threshold) {
+        block.element.style.opacity = '1';
+      } else {
+        block.element.style.opacity = '0';
+      }
+    });
+  });
+</script>
+ 
+</body>
+</html>
