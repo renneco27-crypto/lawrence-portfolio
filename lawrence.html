@@ -1316,327 +1316,232 @@
                 <div style="text-align: center; padding: 2rem;">
                     <div id="modalTitle" style="font-size: 2.2rem; font-weight: 300; margin-bottom: 0.5rem;"></div>
                     <div id="modalSub" style="font-family: 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 2px; color: #f4a261;"></div>
-                </div>
-            </div>
-            <div class="lightbox-details">
-                <div>
-                    <div id="modalType" style="font-family: 'Courier New', monospace; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: #e63946; margin-bottom: 0.25rem;"></div>
-                    <h3 id="modalHeading" style="font-size: 1.4rem; color: #fff;"></h3>
-                </div>
-                <div id="modalDim" style="font-family: 'Courier New', monospace; font-size: 0.85rem; color: #777;"></div>
-            </div>
-        </div>
-    </div>
-
     <!-- Animation Script -->
     <script>
+        /* ── NODE CANVAS ─────────────────────────────────────────── */
         const canvas = document.getElementById('node-canvas');
-        const ctx = canvas.getContext('2d');
-        
-        let width, height;
-        let particles = [];
-        const connectionDistance = 130;
-        const particleCount = 80;
+        const ctx    = canvas.getContext('2d');
+        let W, H, particles = [];
+        const N = 80, D = 130;
+        let mx = null, my = null;
 
-        // Mouse interaction
-        let mouse = { x: null, y: null };
-        window.addEventListener('mousemove', (event) => {
-            mouse.x = event.x;
-            mouse.y = event.y;
-        });
-        window.addEventListener('mouseout', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
+        window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        window.addEventListener('mouseout',  ()  => { mx = null; my = null; });
 
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+        function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+        window.addEventListener('resize', resize); resize();
 
-        class NodeParticle {
+        class P {
             constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.6;
-                this.vy = (Math.random() - 0.5) * 0.6;
-                this.radius = 1.5;
+                this.x = Math.random()*W; this.y = Math.random()*H;
+                this.vx = (Math.random()-.5)*.6; this.vy = (Math.random()-.5)*.6;
             }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
+            step() {
+                this.x+=this.vx; this.y+=this.vy;
+                if(this.x<0||this.x>W) this.vx*=-1;
+                if(this.y<0||this.y>H) this.vy*=-1;
             }
-
             draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(this.x,this.y,1.5,0,Math.PI*2);
+                ctx.fillStyle='rgba(255,255,255,.7)'; ctx.fill();
             }
         }
+        for(let i=0;i<N;i++) particles.push(new P());
 
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new NodeParticle());
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (distance < connectionDistance) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance / connectionDistance})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
+        (function loop() {
+            ctx.clearRect(0,0,W,H);
+            for(let i=0;i<N;i++) {
+                particles[i].step(); particles[i].draw();
+                for(let j=i+1;j<N;j++) {
+                    const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+                    const d=Math.hypot(dx,dy);
+                    if(d<D) {
+                        ctx.beginPath(); ctx.lineWidth=.5;
+                        ctx.strokeStyle=`rgba(255,255,255,${1-d/D})`;
+                        ctx.moveTo(particles[i].x,particles[i].y);
+                        ctx.lineTo(particles[j].x,particles[j].y); ctx.stroke();
                     }
                 }
-
-                if (mouse.x != null && mouse.y != null) {
-                    const dxMouse = particles[i].x - mouse.x;
-                    const dyMouse = particles[i].y - mouse.y;
-                    const distanceMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
-                    
-                    if (distanceMouse < connectionDistance + 20) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distanceMouse / (connectionDistance + 20)})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
+                if(mx!=null) {
+                    const dx=particles[i].x-mx, dy=particles[i].y-my, d=Math.hypot(dx,dy);
+                    if(d<150) {
+                        ctx.beginPath(); ctx.lineWidth=.8;
+                        ctx.strokeStyle=`rgba(255,255,255,${1-d/150})`;
+                        ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(mx,my); ctx.stroke();
                     }
                 }
             }
-            requestAnimationFrame(animate);
-        }
-        
-        animate();
+            requestAnimationFrame(loop);
+        })();
 
-        // --- Pixel Transitions ---
-        function initPixelTransition(containerId, isReverse = false) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            const cols = 24;
-            const rows = 16;
-            const blocks = [];
-
-            for (let row = 0; row < rows; row++) {
-                for (let col = 0; col < cols; col++) {
-                    const block = document.createElement('div');
-                    block.classList.add('pixel-block');
-                    block.style.width = `calc(${100 / cols}% + 1px)`;
-                    block.style.height = `calc(${100 / rows}% + 1px)`;
-                    block.style.left = (col * (100 / cols)) + '%';
-                    block.style.top = (row * (100 / rows)) + '%';
-
-                    const distFromCenter = Math.abs((cols / 2) - col);
-                    const distFromBottom = isReverse ? row : (rows - 1) - row;
-
-                    let threshold = (distFromBottom / rows) * 0.5;
-                    threshold += (distFromCenter / (cols / 2)) * 0.25;
-                    threshold += (Math.random() * 0.1) - 0.03;
-                    threshold = Math.min(threshold, 0.92);
-                    threshold = Math.max(threshold, 0);
-
-                    container.appendChild(block);
-                    blocks.push({ element: block, threshold: threshold });
-                }
+        /* ── PIXEL EATING (nom nom) ──────────────────────────────── */
+        function buildPixels(id, eatUp) {
+            const c = document.getElementById(id); if (!c) return;
+            c.style.cssText += ';position:relative;overflow:hidden;';
+            const COLS=20, ROWS=10, blocks=[];
+            for(let r=0;r<ROWS;r++) for(let col=0;col<COLS;col++) {
+                const el=document.createElement('div');
+                const rowRank = eatUp ? ROWS-1-r : r;
+                el.style.cssText=`position:absolute;background:#fff;`+
+                    `left:${col/COLS*100}%;top:${r/ROWS*100}%;`+
+                    `width:calc(${100/COLS}% + 1px);height:calc(${100/ROWS}% + 1px);`+
+                    `transform:scaleY(0);`+
+                    `transform-origin:${eatUp?'bottom':'top'};`;
+                c.appendChild(el);
+                const delay = rowRank*0.07 + Math.random()*0.07;
+                blocks.push({el, delay});
             }
+            const mx2=Math.max(...blocks.map(b=>b.delay));
+            blocks.forEach(b=>b.t = b.delay/(mx2+0.08));
 
-            function update() {
-                const rect = container.getBoundingClientRect();
-                const startPoint = window.innerHeight;
-                const endPoint = window.innerHeight * 0.05;
-                let progress = (startPoint - rect.top) / (startPoint - endPoint);
-                progress = Math.max(0, Math.min(1, progress));
-
-                blocks.forEach(block => {
-                    block.element.style.opacity = progress > block.threshold ? '1' : '0';
+            function tick() {
+                const rect=c.getBoundingClientRect();
+                const p=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height*.5)));
+                blocks.forEach(b=>{
+                    const s = p>b.t ? Math.min(1,(p-b.t)/0.12) : 0;
+                    b.el.style.transform=`scaleY(${s})`;
                 });
             }
-
-            window.addEventListener('scroll', update);
-            update();
+            window.addEventListener('scroll', tick, {passive:true}); tick();
         }
+        buildPixels('pixel-transition', true);
+        buildPixels('reverse-pixel-transition', false);
 
-        initPixelTransition('pixel-transition', false);
-        initPixelTransition('reverse-pixel-transition', true);
-
-        // --- GSAP ScrollTrigger Mistral-style Kinetic Animations ---
+        /* ── GSAP + clip-path scroll animations ──────────────────── */
         gsap.registerPlugin(ScrollTrigger);
 
-        // 1. Chapter 01: In-Flow Push & Squish (Architecture & About)
-        const pushSection = document.querySelector('.section-push');
-        if (pushSection) {
-            const viewport = pushSection.querySelector('.sticky-viewport');
-            const topRow = pushSection.querySelector('.section-top-row');
-            const bottomRow = pushSection.querySelector('.section-bottom-row');
-            const mainTitle = pushSection.querySelector('.col-main-title');
-            const topPanel = pushSection.querySelector('.col-top-panel');
-            const bottomMedia = pushSection.querySelector('.col-bottom-media');
-            const bottomExtra = pushSection.querySelector('.col-bottom-extra');
-            const panelInner = pushSection.querySelector('.expanding-panel-inner');
-            const content = pushSection.querySelector('.panel-content');
-            const badges = pushSection.querySelectorAll('.stack-list span');
-
-            const tlPush = gsap.timeline({
-                scrollTrigger: {
-                    trigger: pushSection,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 1,
-                    invalidateOnRefresh: true
-                }
-            });
-
-            tlPush.to(topRow, { height: '100%', gap: '0rem', ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.to(bottomRow, { height: '0%', marginTop: '0rem', opacity: 0, ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.to(topPanel, { width: '100%', ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.to(mainTitle, { width: '0%', opacity: 0, y: -120, x: 0, ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.to(bottomMedia, { width: '0%', yPercent: 80, opacity: 0, ease: 'power2.inOut', duration: 1 }, 0);
-            if (bottomExtra) tlPush.to(bottomExtra, { xPercent: 120, opacity: 0, ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.to(viewport, { padding: '0rem', ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.to(panelInner, { borderRadius: 0, backgroundColor: '#090909', borderColor: 'rgba(255, 255, 255, 0.08)', padding: '6rem 8rem', ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.fromTo(content, { scale: 0.95 }, { scale: 1.25, ease: 'power2.inOut', duration: 1 }, 0);
-            tlPush.from(badges, { y: 20, opacity: 0, stagger: 0.05, duration: 0.5, ease: 'power2.out' }, 0.25);
+        /* helper: clone HTML into a fixed overlay */
+        function fixedOverlay(cssExtra, innerHTML) {
+            const d = document.createElement('div');
+            d.style.cssText = 'position:fixed;top:0;left:0;z-index:50;pointer-events:none;opacity:0;' + cssExtra;
+            if (innerHTML) d.innerHTML = innerHTML;
+            document.body.appendChild(d);
+            return d;
         }
 
-        // 2. Chapter 02: Left-to-Right Title Sweep + 50/50 Split Screen
-        const splitSection = document.querySelector('.section-split');
-        if (splitSection) {
-            const title = splitSection.querySelector('.col-main-title');
-            const extraCard = splitSection.querySelector('.col-bottom-extra');
-            const leftMatrix = splitSection.querySelector('.split-left-matrix');
-            const rightPanel = splitSection.querySelector('.expanding-panel-inner');
-            const content = splitSection.querySelector('.panel-content');
-            const badges = splitSection.querySelectorAll('.stack-list span');
+        /* ── SECTION 01 · PUSH: panel clips in from right → fullscreen ── */
+        (() => {
+            const sec = document.querySelector('.section-push'); if (!sec) return;
+            const title    = sec.querySelector('.col-main-title');
+            const botMedia = sec.querySelector('.col-bottom-media');
+            const botExtra = sec.querySelector('.col-bottom-extra');
+            const src      = sec.querySelector('.expanding-panel-inner');
 
-            const tlSplit = gsap.timeline({
-                scrollTrigger: {
-                    trigger: splitSection,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 1,
-                    invalidateOnRefresh: true
-                }
+            const ov = fixedOverlay(
+                'width:100vw;height:100vh;background:#0d0d0d;display:flex;'+
+                'align-items:center;justify-content:flex-end;padding:5rem 6rem;'+
+                'box-sizing:border-box;clip-path:inset(0 0 0 100%);',
+                src ? src.innerHTML : ''
+            );
+
+            const show = ()=>gsap.set(ov,{opacity:1,pointerEvents:'auto'});
+            const hide = ()=>gsap.set(ov,{opacity:0,pointerEvents:'none'});
+
+            const tl = gsap.timeline({ scrollTrigger:{
+                trigger:sec, start:'top top', end:'bottom bottom', scrub:1.2,
+                onEnter:show, onLeave:hide, onEnterBack:show, onLeaveBack:hide
+            }});
+            tl.to(title,    {x:'-60vw', opacity:0, ease:'power2.in', duration:.5}, 0);
+            tl.to(botMedia, {y:'50vh',  opacity:0, ease:'power2.in', duration:.5}, 0);
+            tl.to(botExtra, {x:'55vw',  opacity:0, ease:'power2.in', duration:.5}, .05);
+            tl.fromTo(ov, {clipPath:'inset(0 0 0 100%)'}, {clipPath:'inset(0 0 0 0%)', ease:'power3.inOut', duration:1}, .1);
+            tl.from(ov.querySelectorAll('.stack-list span'),
+                {y:25, opacity:0, stagger:.06, duration:.4, ease:'power2.out'}, .75);
+        })();
+
+        /* ── SECTION 02 · SPLIT: L→R title sweep, matrix fills up, panel fills down ── */
+        (() => {
+            const sec = document.querySelector('.section-split'); if (!sec) return;
+            const title     = sec.querySelector('.col-main-title');
+            const extraCard = sec.querySelector('.col-bottom-extra');
+            const srcMatrix = sec.querySelector('.split-left-matrix');
+            const srcPanel  = sec.querySelector('.expanding-panel-inner');
+
+            const leftOv = fixedOverlay(
+                'width:50vw;height:100vh;clip-path:inset(100% 0 0 0);overflow:hidden;',
+                srcMatrix ? srcMatrix.innerHTML : ''
+            );
+            const cm = leftOv.querySelector('.color-matrix');
+            if (cm) cm.style.cssText += ';width:100%;height:100%;';
+
+            const rightOv = fixedOverlay(
+                'left:50vw;width:50vw;height:100vh;background:#0d0d0d;'+
+                'border-left:1px solid #282828;clip-path:inset(0 0 100% 0);'+
+                'display:flex;align-items:center;padding:0 4rem;box-sizing:border-box;',
+                srcPanel ? srcPanel.innerHTML : ''
+            );
+
+            const show = ()=>gsap.set([leftOv,rightOv],{opacity:1});
+            const hide = ()=>gsap.set([leftOv,rightOv],{opacity:0});
+
+            const tl = gsap.timeline({ scrollTrigger:{
+                trigger:sec, start:'top top', end:'bottom bottom', scrub:1.2,
+                onEnter:show, onLeave:hide, onEnterBack:show, onLeaveBack:hide
+            }});
+            tl.fromTo(title, {x:'-70vw',opacity:0}, {x:0, opacity:1, ease:'power2.out', duration:.3}, 0);
+            tl.to(title,     {y:'-80px', opacity:0, ease:'power2.in', duration:.25}, .35);
+            tl.to(extraCard, {y:80,      opacity:0, ease:'power2.in', duration:.25}, .35);
+            tl.fromTo(leftOv,  {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)',  ease:'power3.inOut', duration:.55}, .3);
+            tl.fromTo(rightOv, {clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0% 0)',  ease:'power3.inOut', duration:.55}, .3);
+            tl.from(rightOv.querySelectorAll('.stack-list span'),
+                {y:25, opacity:0, stagger:.06, duration:.3, ease:'power2.out'}, .78);
+        })();
+
+        /* ── SECTION 03 · FLING + RISE: tri-directional exit, card rises from bottom ── */
+        (() => {
+            const sec = document.querySelector('.section-fling'); if (!sec) return;
+            const title    = sec.querySelector('.col-main-title');
+            const topPanel = sec.querySelector('.col-top-panel');
+            const botMedia = sec.querySelector('.col-bottom-media');
+            const srcExtra = sec.querySelector('.expanding-extra-card');
+
+            const ov = fixedOverlay(
+                'width:100vw;height:100vh;background:#0c0c0c;'+
+                'display:flex;flex-direction:column;justify-content:center;'+
+                'padding:5rem 7rem;box-sizing:border-box;clip-path:inset(100% 0 0 0);',
+                srcExtra ? srcExtra.innerHTML : ''
+            );
+
+            const show = ()=>gsap.set(ov,{opacity:1});
+            const hide = ()=>gsap.set(ov,{opacity:0});
+
+            const tl = gsap.timeline({ scrollTrigger:{
+                trigger:sec, start:'top top', end:'bottom bottom', scrub:1.2,
+                onEnter:show, onLeave:hide, onEnterBack:show, onLeaveBack:hide
+            }});
+            tl.to(title,    {x:'-100vw', opacity:0, ease:'power3.in', duration:.35}, 0);
+            tl.to(topPanel, {x:'100vw',  opacity:0, ease:'power3.in', duration:.35}, 0);
+            tl.to(botMedia, {y:'60vh',   opacity:0, ease:'power3.in', duration:.35}, .05);
+            tl.fromTo(ov, {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)', ease:'power3.inOut', duration:.65}, .3);
+            tl.from(ov.querySelectorAll('.extra-text,.extra-desc,.stack-list span'),
+                {y:30, opacity:0, stagger:.07, duration:.35, ease:'power2.out'}, .88);
+        })();
+
+        /* ── Stagger reveals: Experience, Projects, Design, Contact ── */
+        ['#section-experience','#section-projects','#section-design','#section-contact']
+        .forEach(id => {
+            const el = document.querySelector(id); if (!el) return;
+            gsap.from(el.querySelectorAll(
+                '.exp-detail-card,.metric-tile,.proj-card,.banner-frame,.logo-frame,.contact-sheet'
+            ), {
+                scrollTrigger:{ trigger:el, start:'top 75%', end:'top 25%', scrub:1 },
+                y:60, opacity:0, stagger:.12, ease:'power2.out'
             });
+        });
 
-            tlSplit.fromTo(title, { x: -window.innerWidth * 0.7, opacity: 0 }, { x: 0, opacity: 1, ease: 'power2.out', duration: 0.35 }, 0);
-            tlSplit.to(title, { y: -70, opacity: 0, ease: 'power1.in', duration: 0.35 }, 0.4);
-            tlSplit.to(extraCard, { y: 100, opacity: 0, ease: 'power1.in', duration: 0.35 }, 0.4);
-            tlSplit.to(leftMatrix, { top: 0, bottom: 'auto', left: 0, width: '50%', height: '100%', ease: 'power2.inOut', duration: 0.6 }, 0.35);
-            tlSplit.to(rightPanel, { top: 0, bottom: 'auto', left: '50%', right: 0, width: '50%', height: '100%', borderRadius: 0, backgroundColor: '#090909', borderLeft: '1px solid #282828', padding: '5rem 4rem', ease: 'power2.inOut', duration: 0.6 }, 0.35);
-            tlSplit.fromTo(content, { scale: 0.95 }, { scale: 1.15, ease: 'power2.inOut', duration: 0.6 }, 0.35);
-            tlSplit.from(badges, { y: 20, opacity: 0, stagger: 0.05, duration: 0.35, ease: 'power2.out' }, 0.6);
-        }
-
-        // 3. Chapter 03: Tri-Directional Fling Out + Upward Fill
-        const flingSection = document.querySelector('.section-fling');
-        if (flingSection) {
-            const title = flingSection.querySelector('.col-main-title');
-            const topPanel = flingSection.querySelector('.col-top-panel');
-            const bottomMedia = flingSection.querySelector('.col-bottom-media');
-            const extraCard = flingSection.querySelector('.expanding-extra-card');
-            const extraDesc = flingSection.querySelector('.extra-desc');
-            const extraBadges = flingSection.querySelectorAll('.stack-list span');
-
-            const tlFling = gsap.timeline({
-                scrollTrigger: {
-                    trigger: flingSection,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 1,
-                    invalidateOnRefresh: true
-                }
-            });
-
-            tlFling.to(title, { xPercent: -140, opacity: 0, ease: 'power2.in', duration: 0.35 }, 0);
-            tlFling.to(topPanel, { xPercent: 140, opacity: 0, ease: 'power2.in', duration: 0.35 }, 0);
-            tlFling.to(bottomMedia, { yPercent: 140, opacity: 0, ease: 'power2.in', duration: 0.35 }, 0);
-            tlFling.to(extraCard, { bottom: 0, left: 0, right: 0, width: '100%', height: '50%', borderRadius: 0, borderStyle: 'solid', borderColor: 'rgba(255, 255, 255, 0.1)', backgroundColor: '#0c0c0c', padding: '4rem 6rem', ease: 'power2.inOut', duration: 0.35 }, 0.3);
-            tlFling.to(extraCard, { top: 0, height: '100%', backgroundColor: '#080808', padding: '6rem 8rem', ease: 'power2.inOut', duration: 0.35 }, 0.65);
-            tlFling.from(extraDesc, { y: 20, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0.7);
-            tlFling.from(extraBadges, { y: 20, opacity: 0, stagger: 0.05, duration: 0.3, ease: 'power2.out' }, 0.75);
-        }
-
-        // 4. Chapter 04: Experience Timeline
-        const expSection = document.getElementById('section-experience');
-        if (expSection) {
-            const expCard = expSection.querySelector('.exp-detail-card');
-            const metrics = expSection.querySelectorAll('.metric-tile');
-            gsap.from(expCard, {
-                scrollTrigger: { trigger: expSection, start: 'top 80%', end: 'top 20%', scrub: 1 },
-                x: -60, opacity: 0, ease: 'power2.out'
-            });
-            gsap.from(metrics, {
-                scrollTrigger: { trigger: expSection, start: 'top 80%', end: 'top 20%', scrub: 1 },
-                x: 60, opacity: 0, stagger: 0.1, ease: 'power2.out'
-            });
-        }
-
-        // 5. Chapter 05: Projects Deck Timeline
-        const projSection = document.getElementById('section-projects');
-        if (projSection) {
-            const projCards = projSection.querySelectorAll('.proj-card');
-            gsap.from(projCards, {
-                scrollTrigger: { trigger: projSection, start: 'top 80%', end: 'top 30%', scrub: 1 },
-                y: 80, opacity: 0, stagger: 0.15, ease: 'power2.out'
-            });
-        }
-
-        // 6. Chapter 06: Design Frames Timeline
-        const designSection = document.getElementById('section-design');
-        if (designSection) {
-            const frames = designSection.querySelectorAll('.banner-frame, .logo-frame');
-            gsap.from(frames, {
-                scrollTrigger: { trigger: designSection, start: 'top 80%', end: 'top 30%', scrub: 1 },
-                scale: 0.9, opacity: 0, stagger: 0.15, ease: 'power2.out'
-            });
-        }
-
-        // Lightbox Functions
+        /* ── Lightbox ── */
         const modal = document.getElementById('lightboxModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalSub = document.getElementById('modalSub');
-        const modalType = document.getElementById('modalType');
-        const modalHeading = document.getElementById('modalHeading');
-        const modalDim = document.getElementById('modalDim');
-
         function openLightbox(title, type, dim, mainText, subText) {
-            modalTitle.textContent = mainText;
-            modalSub.textContent = subText;
-            modalType.textContent = type;
-            modalHeading.textContent = title;
-            modalDim.textContent = dim;
+            document.getElementById('modalTitle').textContent   = mainText;
+            document.getElementById('modalSub').textContent     = subText;
+            document.getElementById('modalType').textContent    = type;
+            document.getElementById('modalHeading').textContent = title;
+            document.getElementById('modalDim').textContent     = dim;
             modal.classList.add('active');
         }
-
-        function closeLightboxDirect() {
-            modal.classList.remove('active');
-        }
-
-        function closeLightbox(e) {
-            if (e.target === modal) modal.classList.remove('active');
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightboxDirect();
-        });
+        function closeLightboxDirect() { modal.classList.remove('active'); }
+        function closeLightbox(e) { if (e.target===modal) modal.classList.remove('active'); }
+        document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightboxDirect(); });
     </script>
 </body>
 </html>
