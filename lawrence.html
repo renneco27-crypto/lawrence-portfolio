@@ -338,6 +338,27 @@
             align-self: flex-end;
         }
 
+        /* Split Section Custom Styling */
+        .section-split .split-left-matrix {
+            position: absolute;
+            bottom: 3.5rem;
+            left: 4.5rem;
+            width: 66%;
+            height: calc(42% - 1rem);
+            z-index: 12;
+            overflow: hidden;
+            will-change: top, left, bottom, right, width, height;
+        }
+
+        .section-split .split-left-matrix .color-matrix {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 6px;
+        }
+
         @media (max-width: 900px) {
             .sticky-viewport {
                 padding: 2rem 1.5rem;
@@ -358,6 +379,14 @@
                 right: auto;
                 width: 100%;
                 height: auto;
+                margin-top: 1rem;
+            }
+            .section-split .split-left-matrix {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                width: 100%;
+                height: 200px;
                 margin-top: 1rem;
             }
             .section-bottom-row {
@@ -437,8 +466,8 @@
             </div>
         </section>
 
-        <!-- Section 2: Mistral-style Sticky Scroll -->
-        <section class="mistral-section">
+        <!-- Section 2: Split Screen Sticky Scroll (BACKEND & SYSTEMS 02) -->
+        <section class="mistral-section section-split" id="section-backend">
             <div class="sticky-viewport">
                 <!-- Top Row -->
                 <div class="section-top-row">
@@ -452,16 +481,7 @@
 
                 <!-- Bottom Row -->
                 <div class="section-bottom-row">
-                    <div class="col-bottom-media">
-                        <div class="color-matrix">
-                            <div class="block b-orange"></div>
-                            <div class="block b-red"></div>
-                            <div class="block b-darkred"></div>
-                            <div class="block b-orange"></div>
-                            <div class="block b-red"></div>
-                            <div class="block b-darkred"></div>
-                        </div>
-                    </div>
+                    <div class="col-bottom-media"></div>
                     <div class="col-bottom-extra">
                         <span class="extra-header">DATABASE & ORM</span>
                         <div class="extra-text">Scalable data infrastructure</div>
@@ -469,7 +489,19 @@
                     </div>
                 </div>
 
-                <!-- Expanding Right Panel -->
+                <!-- Left Split Panel: Color Matrix (fills vertically) -->
+                <div class="split-left-matrix">
+                    <div class="color-matrix">
+                        <div class="block b-orange"></div>
+                        <div class="block b-red"></div>
+                        <div class="block b-darkred"></div>
+                        <div class="block b-orange"></div>
+                        <div class="block b-red"></div>
+                        <div class="block b-darkred"></div>
+                    </div>
+                </div>
+
+                <!-- Right Split Panel: Engineering Depth (fills downwards) -->
                 <div class="expanding-panel-inner">
                     <div class="panel-content">
                         <span class="panel-kicker">ENGINEERING DEPTH</span>
@@ -686,7 +718,8 @@
         // --- GSAP ScrollTrigger Mistral-style Animation ---
         gsap.registerPlugin(ScrollTrigger);
 
-        document.querySelectorAll('.mistral-section').forEach((section) => {
+        // 1. Regular full-expanding mistral sections (Section 1 and Section 3)
+        document.querySelectorAll('.mistral-section:not(.section-split)').forEach((section) => {
             const title = section.querySelector('.col-main-title');
             const bottomRow = section.querySelector('.section-bottom-row');
             const panel = section.querySelector('.expanding-panel-inner');
@@ -703,7 +736,7 @@
                 }
             });
 
-            // 1. Left title collapses up and fades out
+            // Left title collapses up and fades out
             tl.to(title, {
                 y: -80,
                 opacity: 0,
@@ -711,7 +744,7 @@
                 duration: 0.8
             }, 0);
 
-            // 2. Bottom media & extra card slide down and fade out
+            // Bottom media & extra card slide down and fade out
             tl.to(bottomRow, {
                 y: 100,
                 opacity: 0,
@@ -719,7 +752,7 @@
                 duration: 0.8
             }, 0);
 
-            // 3. Right panel smoothly expands to fill the entire sticky viewport
+            // Right panel smoothly expands to fill the entire sticky viewport
             tl.to(panel, {
                 top: 0,
                 right: 0,
@@ -735,7 +768,7 @@
                 duration: 1
             }, 0);
 
-            // 4. Content inside panel scales up and centers
+            // Content inside panel scales up and centers
             tl.fromTo(content, {
                 scale: 0.95
             }, {
@@ -744,7 +777,7 @@
                 duration: 1
             }, 0);
 
-            // 5. Badges reveal with stagger
+            // Badges reveal with stagger
             tl.from(badges, {
                 y: 20,
                 opacity: 0,
@@ -753,6 +786,98 @@
                 ease: 'power2.out'
             }, 0.2);
         });
+
+        // 2. Section 2: Split Screen Animation (Left-to-Right title, Left Matrix fills vertically, Right Panel fills downwards into 50/50 split)
+        const splitSection = document.querySelector('.section-split');
+        if (splitSection) {
+            const title = splitSection.querySelector('.col-main-title');
+            const extraCard = splitSection.querySelector('.col-bottom-extra');
+            const leftMatrix = splitSection.querySelector('.split-left-matrix');
+            const rightPanel = splitSection.querySelector('.expanding-panel-inner');
+            const content = splitSection.querySelector('.panel-content');
+            const badges = splitSection.querySelectorAll('.stack-list span');
+
+            const tlSplit = gsap.timeline({
+                scrollTrigger: {
+                    trigger: splitSection,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // Phase 1: Title enters from left end of screen to original position (left to right)
+            tlSplit.fromTo(title, {
+                x: -window.innerWidth * 0.7,
+                opacity: 0
+            }, {
+                x: 0,
+                opacity: 1,
+                ease: 'power2.out',
+                duration: 0.35
+            }, 0);
+
+            // Phase 2: Title fades up, extra card drops down
+            tlSplit.to(title, {
+                y: -70,
+                opacity: 0,
+                ease: 'power1.in',
+                duration: 0.35
+            }, 0.4);
+
+            tlSplit.to(extraCard, {
+                y: 100,
+                opacity: 0,
+                ease: 'power1.in',
+                duration: 0.35
+            }, 0.4);
+
+            // Phase 3: Left color matrix fills vertically into 50% width & 100% height (left half)
+            tlSplit.to(leftMatrix, {
+                top: 0,
+                bottom: 'auto',
+                left: 0,
+                width: '50%',
+                height: '100%',
+                ease: 'power2.inOut',
+                duration: 0.6
+            }, 0.35);
+
+            // Phase 4: Right panel fills downwards into 50% width & 100% height (right half)
+            tlSplit.to(rightPanel, {
+                top: 0,
+                bottom: 'auto',
+                left: '50%',
+                right: 0,
+                width: '50%',
+                height: '100%',
+                borderRadius: 0,
+                backgroundColor: '#090909',
+                borderLeft: '1px solid #282828',
+                padding: '5rem 4rem',
+                ease: 'power2.inOut',
+                duration: 0.6
+            }, 0.35);
+
+            // Content scales and centers in the right half
+            tlSplit.fromTo(content, {
+                scale: 0.95
+            }, {
+                scale: 1.15,
+                ease: 'power2.inOut',
+                duration: 0.6
+            }, 0.35);
+
+            // Badges reveal with stagger
+            tlSplit.from(badges, {
+                y: 20,
+                opacity: 0,
+                stagger: 0.05,
+                duration: 0.35,
+                ease: 'power2.out'
+            }, 0.6);
+        }
     </script>
 </body>
 </html>
