@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lawrence Manzo Cortes | Developer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <style>
         /* Base Reset & Styling */
         * {
@@ -109,99 +111,6 @@
             margin-top: 100vh;
         }
 
-        /* --- Editorial Section Styles --- */
-        .editorial-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 100vh;
-            background-color: #050505;
-            border-top: 1px solid #333;
-            position: relative;
-            z-index: 3;
-        }
-
-        .editorial-grid:first-of-type {
-            border-top: none;
-        }
-
-        .grid-cell {
-            padding: 5rem;
-            border-right: 1px solid #222;
-            border-bottom: 1px solid #222;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .text-heavy h2 {
-            font-size: 5rem;
-            line-height: 0.9;
-            letter-spacing: -0.05em;
-            color: #ececec;
-            margin: 0;
-            overflow: hidden;
-        }
-
-        .info-panel {
-            background-color: #111;
-        }
-
-        .info-panel p {
-            font-size: 1.5rem;
-            line-height: 1.4;
-            color: #aaa;
-            max-width: 400px;
-            margin-bottom: 2rem;
-        }
-
-        .stack-list {
-            font-family: "Courier New", monospace;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #666;
-        }
-
-        /* Brutalist Color Matrix */
-        .color-matrix {
-            grid-column: 1 / 2;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(2, 150px);
-        }
-
-        .block { width: 100%; height: 100%; }
-        .b-red { background-color: #e63946; }
-        .b-orange { background-color: #f4a261; }
-        .b-darkred { background-color: #9b2226; }
-
-        /* --- Mechanical Animations --- */
-        .reveal-slide {
-            transform: translateY(100px);
-            opacity: 0;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease-out;
-        }
-
-        .reveal-slide.visible {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .drop-in {
-            transform: translateY(-50px);
-            opacity: 0;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease-out;
-        }
-
-        .drop-in.visible {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .delay-1 { transition-delay: 0.15s; }
-        .delay-2 { transition-delay: 0.3s; }
-        .delay-3 { transition-delay: 0.45s; }
-
         /* --- Pixel Transition --- */
         .pixel-transition {
             height: 400px;
@@ -230,6 +139,231 @@
             z-index: 20;
             pointer-events: none;
         }
+
+        /* --- Mistral-style Sticky Scroll Sections --- */
+        .mistral-section {
+            position: relative;
+            width: 100%;
+            height: 220vh;
+            background-color: #050505;
+        }
+
+        .sticky-viewport {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3.5rem 4.5rem;
+            box-sizing: border-box;
+            background-color: #050505;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .section-top-row {
+            display: flex;
+            width: 100%;
+            height: 52%;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .col-main-title {
+            width: 66%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            will-change: transform, opacity;
+        }
+
+        .col-main-title .section-tag {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e63946;
+            margin-bottom: 0.75rem;
+        }
+
+        .col-main-title h2 {
+            font-size: 4.8rem;
+            line-height: 0.92;
+            letter-spacing: -0.05em;
+            color: #ececec;
+            margin: 0;
+        }
+
+        .col-top-anchor {
+            width: 34%;
+        }
+
+        /* Expanding Panel positioned in sticky-viewport */
+        .expanding-panel-inner {
+            position: absolute;
+            top: 3.5rem;
+            right: 4.5rem;
+            width: calc(34% - 1rem);
+            height: calc(52% - 1rem);
+            background-color: #121212;
+            border: 1px solid #282828;
+            border-radius: 4px;
+            padding: 2.5rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 15;
+            overflow: hidden;
+            will-change: top, left, right, bottom, width, height, background-color, border-color, border-radius;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .panel-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform-origin: center;
+            will-change: transform;
+            max-width: 700px;
+        }
+
+        .panel-kicker {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f4a261;
+            margin-bottom: 1rem;
+        }
+
+        .panel-content p {
+            font-size: 1.45rem;
+            line-height: 1.45;
+            color: #d1d1d1;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .stack-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stack-list span {
+            font-family: "Courier New", monospace;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: #202020;
+            border: 1px solid #333;
+            padding: 6px 12px;
+            border-radius: 2px;
+        }
+
+        /* Bottom Row */
+        .section-bottom-row {
+            display: flex;
+            width: 100%;
+            height: 42%;
+            gap: 2rem;
+            will-change: transform, opacity;
+        }
+
+        .col-bottom-media {
+            width: 66%;
+            height: 100%;
+        }
+
+        .color-matrix {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .block {
+            width: 100%;
+            height: 100%;
+            border-radius: 2px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .block:hover {
+            transform: scale(0.98);
+            filter: brightness(1.15);
+        }
+
+        .b-red { background-color: #e63946; }
+        .b-orange { background-color: #f4a261; }
+        .b-darkred { background-color: #9b2226; }
+
+        .col-bottom-extra {
+            width: 34%;
+            height: 100%;
+            border: 1px dashed #282828;
+            border-radius: 4px;
+            padding: 2rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .col-bottom-extra .extra-header {
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+            color: #777;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .col-bottom-extra .extra-text {
+            font-size: 1.15rem;
+            color: #aaa;
+            font-weight: 300;
+        }
+
+        .col-bottom-extra .extra-arrow {
+            font-size: 1.8rem;
+            color: #ffffff;
+            align-self: flex-end;
+        }
+
+        @media (max-width: 900px) {
+            .sticky-viewport {
+                padding: 2rem 1.5rem;
+            }
+            .section-top-row {
+                flex-direction: column;
+                height: auto;
+            }
+            .col-main-title {
+                width: 100%;
+            }
+            .col-main-title h2 {
+                font-size: 2.8rem;
+            }
+            .expanding-panel-inner {
+                position: relative;
+                top: auto;
+                right: auto;
+                width: 100%;
+                height: auto;
+                margin-top: 1rem;
+            }
+            .section-bottom-row {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -254,71 +388,152 @@
             <h2 class="pixel-text">LAWRENCE</h2>
         </div>
 
-        <!-- Page 1: Editorial Grid -->
-        <section class="editorial-grid">
-        <div class="grid-cell text-heavy reveal-slide">
-            <h2>Frontier Dev.</h2>
-            <h2>In your hands.</h2>
-        </div>
-        <div class="grid-cell info-panel reveal-slide delay-1">
-            <p>Building full-stack web applications to solve complex problems with stark efficiency.</p>
-            <div class="stack-list">
-                <span>React</span> / <span>Next.js</span> / <span>Node</span>
-            </div>
-        </div>
-        <div class="color-matrix">
-            <div class="block b-red drop-in"></div>
-            <div class="block b-orange drop-in delay-1"></div>
-            <div class="block b-darkred drop-in delay-2"></div>
-            <div class="block b-red drop-in delay-3"></div>
-            <div class="block b-orange drop-in delay-1"></div>
-            <div class="block b-darkred drop-in delay-2"></div>
-        </div>
-    </section>
+        <!-- Section 1: Mistral-style Sticky Scroll -->
+        <section class="mistral-section">
+            <div class="sticky-viewport">
+                <!-- Top Row -->
+                <div class="section-top-row">
+                    <div class="col-main-title">
+                        <span class="section-tag">// ARCHITECTURE 01</span>
+                        <h2>Frontier Dev.</h2>
+                        <h2>In your hands.</h2>
+                    </div>
+                    <div class="col-top-anchor"></div>
+                </div>
 
-    <!-- Page 2: Editorial Grid -->
-    <section class="editorial-grid">
-        <div class="grid-cell info-panel reveal-slide">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-            <div class="stack-list">
-                <span>Python</span> / <span>Django</span> / <span>PostgreSQL</span>
-            </div>
-        </div>
-        <div class="grid-cell text-heavy reveal-slide delay-1">
-            <h2>Craft meets</h2>
-            <h2>precision.</h2>
-        </div>
-        <div class="color-matrix">
-            <div class="block b-orange drop-in"></div>
-            <div class="block b-red drop-in delay-1"></div>
-            <div class="block b-darkred drop-in delay-2"></div>
-            <div class="block b-orange drop-in delay-3"></div>
-            <div class="block b-red drop-in delay-1"></div>
-            <div class="block b-darkred drop-in delay-2"></div>
-        </div>
-    </section>
+                <!-- Bottom Row -->
+                <div class="section-bottom-row">
+                    <div class="col-bottom-media">
+                        <div class="color-matrix">
+                            <div class="block b-red"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-darkred"></div>
+                            <div class="block b-red"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-darkred"></div>
+                        </div>
+                    </div>
+                    <div class="col-bottom-extra">
+                        <span class="extra-header">STACK OVERVIEW</span>
+                        <div class="extra-text">Next-gen fullstack engineering</div>
+                        <div class="extra-arrow">↘</div>
+                    </div>
+                </div>
 
-    <!-- Page 3: Editorial Grid -->
-    <section class="editorial-grid">
-        <div class="grid-cell text-heavy reveal-slide">
-            <h2>Code built</h2>
-            <h2>to scale.</h2>
-        </div>
-        <div class="grid-cell info-panel reveal-slide delay-1">
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-            <div class="stack-list">
-                <span>TypeScript</span> / <span>Go</span> / <span>Docker</span>
+                <!-- Expanding Right Panel -->
+                <div class="expanding-panel-inner">
+                    <div class="panel-content">
+                        <span class="panel-kicker">FULL-STACK MATRIX</span>
+                        <p>Building full-stack web applications to solve complex problems with stark efficiency.</p>
+                        <div class="stack-list">
+                            <span>React</span>
+                            <span>Next.js</span>
+                            <span>Node</span>
+                            <span>TypeScript</span>
+                            <span>Tailwind</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="color-matrix">
-            <div class="block b-darkred drop-in"></div>
-            <div class="block b-orange drop-in delay-1"></div>
-            <div class="block b-red drop-in delay-2"></div>
-            <div class="block b-darkred drop-in delay-3"></div>
-            <div class="block b-orange drop-in delay-1"></div>
-            <div class="block b-red drop-in delay-2"></div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Section 2: Mistral-style Sticky Scroll -->
+        <section class="mistral-section">
+            <div class="sticky-viewport">
+                <!-- Top Row -->
+                <div class="section-top-row">
+                    <div class="col-main-title">
+                        <span class="section-tag">// BACKEND & SYSTEMS 02</span>
+                        <h2>Craft meets</h2>
+                        <h2>precision.</h2>
+                    </div>
+                    <div class="col-top-anchor"></div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="section-bottom-row">
+                    <div class="col-bottom-media">
+                        <div class="color-matrix">
+                            <div class="block b-orange"></div>
+                            <div class="block b-red"></div>
+                            <div class="block b-darkred"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-red"></div>
+                            <div class="block b-darkred"></div>
+                        </div>
+                    </div>
+                    <div class="col-bottom-extra">
+                        <span class="extra-header">DATABASE & ORM</span>
+                        <div class="extra-text">Scalable data infrastructure</div>
+                        <div class="extra-arrow">↘</div>
+                    </div>
+                </div>
+
+                <!-- Expanding Right Panel -->
+                <div class="expanding-panel-inner">
+                    <div class="panel-content">
+                        <span class="panel-kicker">ENGINEERING DEPTH</span>
+                        <p>Architecting resilient backend systems and elegant cloud infrastructures designed for high concurrency.</p>
+                        <div class="stack-list">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>PostgreSQL</span>
+                            <span>Redis</span>
+                            <span>REST APIs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Mistral-style Sticky Scroll -->
+        <section class="mistral-section">
+            <div class="sticky-viewport">
+                <!-- Top Row -->
+                <div class="section-top-row">
+                    <div class="col-main-title">
+                        <span class="section-tag">// CLOUD & DEVOPS 03</span>
+                        <h2>Code built</h2>
+                        <h2>to scale.</h2>
+                    </div>
+                    <div class="col-top-anchor"></div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="section-bottom-row">
+                    <div class="col-bottom-media">
+                        <div class="color-matrix">
+                            <div class="block b-darkred"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-red"></div>
+                            <div class="block b-darkred"></div>
+                            <div class="block b-orange"></div>
+                            <div class="block b-red"></div>
+                        </div>
+                    </div>
+                    <div class="col-bottom-extra">
+                        <span class="extra-header">PIPELINE & SCALE</span>
+                        <div class="extra-text">Containerization & CI/CD</div>
+                        <div class="extra-arrow">↘</div>
+                    </div>
+                </div>
+
+                <!-- Expanding Right Panel -->
+                <div class="expanding-panel-inner">
+                    <div class="panel-content">
+                        <span class="panel-kicker">DISTRIBUTED ARCHITECTURE</span>
+                        <p>Developing microservices and distributed computing pipelines with modern cloud tooling and DevOps workflows.</p>
+                        <div class="stack-list">
+                            <span>TypeScript</span>
+                            <span>Go</span>
+                            <span>Docker</span>
+                            <span>Kubernetes</span>
+                            <span>CI/CD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Animation Script -->
@@ -424,26 +639,6 @@
         
         animate();
 
-        // --- Scroll Reveal Logic ---
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.2
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target); 
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.reveal-slide, .drop-in').forEach(el => {
-            observer.observe(el);
-        });
-
         // --- Pixel Transition ---
         const pixelContainer = document.getElementById('pixel-transition');
         const pixelCols = 24;
@@ -487,6 +682,77 @@
 
         window.addEventListener('scroll', updatePixelTransition);
         updatePixelTransition();
+
+        // --- GSAP ScrollTrigger Mistral-style Animation ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.mistral-section').forEach((section) => {
+            const title = section.querySelector('.col-main-title');
+            const bottomRow = section.querySelector('.section-bottom-row');
+            const panel = section.querySelector('.expanding-panel-inner');
+            const content = section.querySelector('.panel-content');
+            const badges = section.querySelectorAll('.stack-list span');
+
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // 1. Left title collapses up and fades out
+            tl.to(title, {
+                y: -80,
+                opacity: 0,
+                ease: 'power1.inOut',
+                duration: 0.8
+            }, 0);
+
+            // 2. Bottom media & extra card slide down and fade out
+            tl.to(bottomRow, {
+                y: 100,
+                opacity: 0,
+                ease: 'power1.inOut',
+                duration: 0.8
+            }, 0);
+
+            // 3. Right panel smoothly expands to fill the entire sticky viewport
+            tl.to(panel, {
+                top: 0,
+                right: 0,
+                left: 0,
+                bottom: 0,
+                width: '100%',
+                height: '100%',
+                borderRadius: 0,
+                backgroundColor: '#090909',
+                borderColor: 'rgba(255, 255, 255, 0.08)',
+                padding: '6rem 8rem',
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 4. Content inside panel scales up and centers
+            tl.fromTo(content, {
+                scale: 0.95
+            }, {
+                scale: 1.2,
+                ease: 'power2.inOut',
+                duration: 1
+            }, 0);
+
+            // 5. Badges reveal with stagger
+            tl.from(badges, {
+                y: 20,
+                opacity: 0,
+                stagger: 0.05,
+                duration: 0.5,
+                ease: 'power2.out'
+            }, 0.2);
+        });
     </script>
 </body>
 </html>
